@@ -1,0 +1,1359 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <link rel="icon" type="image/svg+xml" href="copa-sherry.svg" />
+
+  <title>Recetario | Ana Solera</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #fafaf8;
+      --card: #ffffff;
+      --text: #2d2d2a;
+      --muted: #666;
+      --albero: #c5a059;
+      --line: #e8e2d4;
+      --shadow: 0 8px 24px rgba(0,0,0,0.06);
+      --shadow-hover: 0 12px 32px rgba(197, 160, 89, 0.15);
+      --radius: 16px;
+      --font-serif: 'Playfair Display', serif;
+      --font-sans: 'Lato', sans-serif;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 20px 64px;
+    }
+
+    header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 0;
+  flex-wrap: wrap;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.brand-name {
+  font-family: var(--font-serif);
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--albero, #c5a059);
+}
+
+@media (max-width: 600px) {
+  header {
+    gap: 10px;
+  }
+  .header-right {
+    gap: 10px;
+  }
+  .brand-name {
+    font-size: 20px;
+  }
+}
+    .btn-back {
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 700;
+      padding: 5px 10px;
+      border: 1px solid #d7d7d7;
+      border-radius: 12px;
+      background: white;
+      transition: all 0.2s;
+    }
+
+    .btn-back:hover { background: #f0f0f0; }
+
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: 38px;
+      text-align: center;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+
+    .hero-subtitle {
+      text-align: center;
+      color: var(--muted);
+      margin-bottom: 30px;
+      font-size: 18px;
+    }
+
+    
+    .filters-section {
+      margin-bottom: 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .search-bar {
+      width: 90%;
+      max-width: 500px;
+      padding: 14px 20px;
+      border-radius: 24px;
+      border: 1px solid var(--line);
+      font-size: 16px;
+      font-family: var(--font-sans);
+      outline: none;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+      transition: border-color 0.2s;
+    }
+
+    .search-bar:focus {
+      border-color: var(--albero);
+    }
+
+    .wine-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    .filter-btn {
+      background: white;
+      border: 1px solid var(--line);
+      color: var(--text);
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--albero);
+      color: white;
+      border-color: var(--albero);
+    }
+    
+
+    .recipe-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 24px;
+    }
+
+    .recipe-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      transition: transform 0.3s, box-shadow 0.3s;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden; 
+    }
+
+    .recipe-card.hidden {
+      display: none;
+    }
+
+    .recipe-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--albero);
+    }
+
+    
+    .recipe-image {
+      width: 100%;
+      height: 200px; 
+      object-fit: cover; 
+      border-bottom: 1px solid var(--line);
+    }
+
+    
+    .card-content {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1; 
+    }
+
+    .wine-badge {
+      align-self: flex-start;
+      background: #fdfaf3;
+      color: var(--albero);
+      border: 1px solid var(--albero);
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 16px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .recipe-title {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      margin: 0 0 8px 0;
+      line-height: 1.3;
+    }
+
+    .recipe-type {
+      font-size: 14px;
+      color: var(--muted);
+      margin: 0 0 20px 0;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .spacer { flex-grow: 1; }
+
+    .btn-ask {
+      display: block;
+      width: 100%;
+      text-align: center;
+      background: var(--albero);
+      color: white;
+      text-decoration: none;
+      padding: 12px 0;
+      border-radius: 12px;
+      font-weight: 700;
+      margin-top: 20px;
+      transition: opacity 0.2s;
+      border: none;
+      cursor: pointer;
+    }
+
+    
+    .pagination-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      margin-top: 50px;
+    }
+
+    .page-btn {
+      width: 40px;
+      height: 40px;
+      border: 1px solid var(--line);
+      background: white;
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-weight: 700;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .page-btn:hover {
+      background: #fdfaf3;
+      border-color: var(--albero);
+    }
+
+    .page-btn.active {
+      background: var(--albero);
+      color: white;
+      border-color: var(--albero);
+    }
+
+    .page-btn:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+    }
+
+    .arrow-btn {
+      background: #fdfaf3;
+      border: none;
+      font-size: 20px;
+      color: var(--albero);
+    }
+
+    .btn-ask:hover { opacity: 0.9; }
+
+  
+  
+/* =========================================
+   SELECTOR DE IDIOMA
+   ========================================= */
+.lang-selector {
+  display: inline-flex;
+  align-items: center;
+  background: white;
+  border: 1.5px solid var(--line, #e8e2d4);
+  border-radius: 22px;
+  height: 38px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  transition: all 0.2s ease;
+}
+
+.lang-selector:hover {
+  border-color: var(--albero, #c5a059);
+  box-shadow: 0 4px 12px rgba(197, 160, 89, 0.15);
+}
+
+.lang-selector:focus-within {
+  border-color: var(--albero, #c5a059);
+  box-shadow: 0 0 0 3px rgba(197, 160, 89, 0.15);
+}
+
+#lang-select {
+  border: none;
+  background: transparent;
+  outline: none;
+  font-family: var(--font-sans, 'Lato', sans-serif);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text, #2d2d2a);
+  cursor: pointer;
+  padding: 0 26px 0 14px;
+  height: 100%;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='%23c5a059'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  background-size: 10px;
+  letter-spacing: 0.2px;
+}
+
+#lang-select option {
+  font-family: var(--font-sans, 'Lato', sans-serif);
+  font-size: 14px;
+  padding: 8px;
+  background: white;
+  color: var(--text, #2d2d2a);
+}
+
+@media (max-width: 480px) {
+  .lang-selector {
+    height: 36px;
+  }
+  #lang-select {
+    font-size: 13px;
+    padding: 0 24px 0 12px;
+  }
+}
+
+  </style>
+</head>
+<body>
+
+  <main class="container">
+    <header>
+  <a href="index.html" class="btn-back">← Volver</a>
+  <div class="header-right">
+    <div class="lang-selector">
+      <select id="lang-select" onchange="setLang(this.value)">
+        <option value="es">Español</option>
+        <option value="en">English</option>
+        <option value="fr">Français</option>
+        <option value="de">Deutsch</option>
+        <option value="it">Italiano</option>
+        <option value="pt">Português</option>
+        <option value="nl">Nederlands</option>
+        <option value="sv">Svenska</option>
+        <option value="zh">中文</option>
+        <option value="ja">日本語</option>
+        <option value="pl">Polski</option>
+      </select>
+    </div>
+    <div class="brand-name">Ana Solera</div>
+  </div>
+</header>
+
+    <h1 class="hero-title">Recetario D.O. Jerez</h1>
+    <p class="hero-subtitle">Descubre nuestra selección de alta cocina. Encuentra tu plato y Ana Solera te guiará.</p>
+
+    <!-- ZONA DE FILTROS -->
+    <section class="filters-section">
+      <input type="text" id="searchInput" class="search-bar" placeholder="Buscar plato">
+      
+      <div class="wine-filters" id="wineFilters">
+        <button class="filter-btn active" data-vino="todos">Todos</button>
+        <button class="filter-btn" data-vino="manzanilla">Manzanilla</button>
+        <button class="filter-btn" data-vino="fino">Fino</button>
+        <button class="filter-btn" data-vino="amontillado">Amontillado</button>
+        <button class="filter-btn" data-vino="oloroso">Oloroso</button>
+        <button class="filter-btn" data-vino="palo cortado">Palo Cortado</button>
+        <button class="filter-btn" data-vino="pedro ximenez">Pedro Ximénez</button>
+        <button class="filter-btn" data-vino="cream">Cream / Pale Cream</button>
+        <button class="filter-btn" data-vino="moscatel">Moscatel</button>
+        <button class="filter-btn" data-vino="medium">Medium</button>
+      </div>
+    </section>
+
+    
+    <div class="recipe-grid" id="recipeGrid">
+      <article class="recipe-card" data-vino="manzanilla">
+        <img src="img_recetas/tostada_de_arenque_y_pesto_de_hinojo_marino_con_crema_de_arenque_ahumado.jpg" alt="Plato de pescado" class="recipe-image">
+        
+        <div class="card-content">
+          <div class="wine-badge">🍷 Manzanilla</div>
+          <h3 class="recipe-title">Tostada de Arenque y Pesto de Hinojo</h3>
+          <p class="recipe-type">Aperitivo / Pescado</p>
+          <div class="spacer"></div>
+          <button onclick="askForRecipe('Tostada de Arenque y Pesto de Hinojo')" class="btn-ask">Pedir Receta a Ana</button>
+        </div>
+      </article>
+
+      
+      <article class="recipe-card" data-vino="palo cortado">
+        <img src="img_recetas/crema_de_boletus_al_jerez.jpg" alt="Crema de setas" class="recipe-image">
+        
+        <div class="card-content">
+          <div class="wine-badge">🍷 Palo Cortado</div>
+          <h3 class="recipe-title">Crema de Boletus al Jerez</h3>
+          <p class="recipe-type">Primer Plato / Cremas</p>
+          <div class="spacer"></div>
+          <button onclick="askForRecipe('Crema de Boletus al Jerez')" class="btn-ask">Pedir Receta a Ana</button>
+        </div>
+      </article>
+
+      
+      <article class="recipe-card" data-vino="oloroso">
+        <img src="img_recetas/cola_de_toro_rabo_de_toro_estofado.jpg" alt="Guiso de carne" class="recipe-image">
+        
+        <div class="card-content">
+          <div class="wine-badge">🍷 Oloroso</div>
+          <h3 class="recipe-title">Cola de Toro (Estofado tradicional)</h3>
+          <p class="recipe-type">Plato Principal / Carnes</p>
+          <div class="spacer"></div>
+          <button onclick="askForRecipe('Cola de Toro')" class="btn-ask">Pedir Receta a Ana</button>
+        </div>
+      </article>
+
+      <article class="recipe-card" data-vino="fino">
+        <img src="img_recetas/almejas_con_vinos_de_jerez_y_jamon_serrano.jpg" alt="almejas al vino" class="recipe-image">
+        
+        <div class="card-content">
+          <div class="wine-badge">🍷 Fino</div>
+          <h3 class="recipe-title">Almejas con Vino de Jerez y Jamón</h3>
+          <p class="recipe-type">Entrante / Mar y Montaña</p>
+          <div class="spacer"></div>
+          <button onclick="askForRecipe('Almejas con Vino de Jerez y Jamón')" class="btn-ask">Pedir Receta a Ana</button>
+        </div>
+      </article>
+
+      <article class="recipe-card" data-vino="amontillado">
+        <img src="img_recetas/korean_fried_chicken_pollo_frito_al_estilo_coreano.jpg" alt="Guiso de carne" class="recipe-image">
+
+        <div class="card-content">
+          <div class="wine-badge">🍷 Amontillado</div>
+          <h3 class="recipe-title">Korean Fried Chicken al Estilo Coreano</h3>
+          <p class="recipe-type">Plato Principal / Fusión</p>
+          <div class="spacer"></div>
+          <button onclick="askForRecipe('Korean Fried Chicken al Estilo Coreano')" class="btn-ask">Pedir Receta a Ana</button>
+        </div>
+      </article>
+
+      <article class="recipe-card" data-vino="pedro ximenez">
+        <img src="img_recetas/coulant_de_avellanas.jpg" alt="coulant de avellanas" class="recipe-image">
+
+        <div class="card-content">
+          <div class="wine-badge">🍷 Pedro Ximénez</div>
+          <h3 class="recipe-title">Coulant de Avellanas y Chocolate Negro</h3>
+          <p class="recipe-type">Postre / Repostería Caliente</p>
+          <div class="spacer"></div>
+          <button onclick="askForRecipe('Coulant de Avellanas y Chocolate Negro')" class="btn-ask">Pedir Receta a Ana</button>
+        </div>
+      </article>
+
+      <article class="recipe-card" data-vino="cream">
+        <img src="img_recetas/sushi_de_carpaccio_con_foie_y_cangrejo_real_uramaki_flambeado.jpg" alt="sushi" class="recipe-image">
+
+        <div class="card-content">
+          <div class="wine-badge">🍷 Cream</div>
+          <h3 class="recipe-title">Sushi Uramaki Flambeado con Foie</h3>
+          <p class="recipe-type">Plato Principal / Fusión Japonesa</p>
+          <div class="spacer"></div>
+          <button onclick="askForRecipe('Sushi Uramaki Flambeado con Foie')" class="btn-ask">Pedir Receta a Ana</button>
+        </div>
+      </article>
+      
+      <article class="recipe-card" data-vino="cream">
+        <img src="img_recetas/pollo_al_curry.jpg" alt="pollo al curry" class="recipe-image">
+
+        <div class="card-content">
+          <div class="wine-badge">🍷 Pale Cream</div>
+          <h3 class="recipe-title">Pollo al Curry Suave</h3>
+          <p class="recipe-type">Plato Principal / Cocina Internacional</p>
+          <div class="spacer"></div>
+          <button onclick="askForRecipe('Pollo al Curry')" class="btn-ask">Pedir Receta a Ana</button>
+        </div>
+      </article>
+
+      <article class="recipe-card" data-vino="manzanilla">
+        <img src="img_recetas/pulpo_a_la_gallega_asado_con_limon_confitado.jpg" alt="pulpo a la gallega" class="recipe-image">
+
+        <div class="card-content">
+          <div class="wine-badge">🍷 Manzanilla</div>
+          <h3 class="recipe-title"> Pulpo a la Gallega (Asado con limón confitado)</h3>
+          <p class="recipe-type">Plato Principal / Pescado y Marisco</p>
+          <div class="spacer"></div>
+          <button onclick="askForRecipe('Pulpo a la Gallega')" class="btn-ask">Pedir Receta a Ana</button>
+        </div>
+      </article>
+
+      <article class="recipe-card" data-vino="amontillado">
+        <img src="img_recetas/tosta_de_boquerones_en_vinagre_con_tomate.jpg" alt="boquerones en vinagre" class="recipe-image">
+        
+        <div class="card-content">
+          <div class="wine-badge">🍷 Amontillado</div>
+          <h3 class="recipe-title">Tosta de Boquerones en Vinagre con Tomate</h3>
+          <p class="recipe-type">Aperitivo / Pescado</p>
+          <div class="spacer"></div>
+          <button onclick="askForRecipe('Tosta de Boquerones en Vinagre con Tomate')" class="btn-ask">Pedir Receta a Ana</button>
+        </div>
+      </article>
+
+      <article class="recipe-card" data-vino="manzanilla">
+        <img src="img_recetas/almejas_a_la_marinera.jpg" alt="almejas a la marinera" class="recipe-image">
+        
+        <div class="card-content">
+          <div class="wine-badge">🍷 Manzanilla</div>
+          <h3 class="recipe-title">Almejas a la Marinera</h3>
+          <p class="recipe-type">Entrante / Marisco</p>
+          <div class="spacer"></div>
+          <button onclick="askForRecipe('Almejas a la Marinera')" class="btn-ask">Pedir Receta a Ana</button>
+        </div>
+      </article>
+
+      <article class="recipe-card" data-vino="cream">
+        <img src="img_recetas/tarta_de_queso_con_frambuesas_cheesecake.jpg" alt="tarta de queso" class="recipe-image">
+        
+        <div class="card-content">
+          <div class="wine-badge">🍷 Cream</div>
+          <h3 class="recipe-title">Tarta de Queso con Frambuesas</h3>
+          <p class="recipe-type">Postre / Repostería</p>
+          <div class="spacer"></div>
+          <button onclick="askForRecipe('Tarta de Queso con Frambuesas')" class="btn-ask">Pedir Receta a Ana</button>
+        </div>
+      </article>
+
+      <article class="recipe-card" data-vino="amontillado">
+        <img src="img_recetas/garbanzos_con_espinacas_potaje_de_vigilia.jpg" alt="garbanzos con espinacas" class="recipe-image">
+        
+        <div class="card-content">
+          <div class="wine-badge">🍷 Amontillado</div>
+          <h3 class="recipe-title">Garbanzos con Espinacas</h3>
+          <p class="recipe-type">Plato Principal / Tradicional</p>
+          <div class="spacer"></div>
+          <button onclick="askForRecipe('Garbanzos con Espinacas')" class="btn-ask">Pedir Receta a Ana</button>
+        </div>
+      </article>
+
+      <article class="recipe-card" data-vino="amontillado">
+        <img src="img_recetas/risotto_de_setas_portonello_al_amontillado.jpg" alt="risotto de setas" class="recipe-image">
+        
+        <div class="card-content">
+          <div class="wine-badge">🍷 Amontillado</div>
+          <h3 class="recipe-title">Risotto de Setas Portobello</h3>
+          <p class="recipe-type">Plato Principal / Arroz</p>
+          <div class="spacer"></div>
+          <button onclick="askForRecipe('Risotto de Setas Portobello')" class="btn-ask">Pedir Receta a Ana</button>
+        </div>
+      </article>
+
+      <article class="recipe-card" data-vino="oloroso">
+        <img src="img_recetas/albondigas_en_salsa_de_tomate.jpg" alt="albóndigas" class="recipe-image">
+        
+        <div class="card-content">
+          <div class="wine-badge">🍷 Oloroso</div>
+          <h3 class="recipe-title">Albóndigas en Salsa de Tomate</h3>
+          <p class="recipe-type">Plato Principal / Carne</p>
+          <div class="spacer"></div>
+          <button onclick="askForRecipe('Albóndigas en Salsa de Tomate')" class="btn-ask">Pedir Receta a Ana</button>
+        </div>
+      </article>
+
+      <article class="recipe-card" data-vino="fino">
+        <img src="img_recetas/cordero_en_salsa_estilo_francis_paniego.jpg" alt="cordero en salsa" class="recipe-image">
+        
+        <div class="card-content">
+          <div class="wine-badge">🍷 Fino</div>
+          <h3 class="recipe-title">Cordero en Salsa</h3>
+          <p class="recipe-type">Plato Principal / Carne</p>
+          <div class="spacer"></div>
+          <button onclick="askForRecipe('Cordero en Salsa')" class="btn-ask">Pedir Receta a Ana</button>
+        </div>
+      </article>
+
+      <article class="recipe-card" data-vino="manzanilla">
+        <img src="img_recetas/ensalada_de_langostinos_con_salsa_de_citricos_y_albahaca.jpg" alt="ensalada de langostinos" class="recipe-image">
+        
+        <div class="card-content">
+          <div class="wine-badge">🍷 Manzanilla</div>
+          <h3 class="recipe-title">Ensalada de Langostinos con Cítricos</h3>
+          <p class="recipe-type">Entrante / Ensalada</p>
+          <div class="spacer"></div>
+          <button onclick="askForRecipe('Ensalada de Langostinos con Cítricos')" class="btn-ask">Pedir Receta a Ana</button>
+        </div>
+      </article>
+
+      <article class="recipe-card" data-vino="medium">
+        <img src="img_recetas/quiche_tipo_lorraine.jpg" alt="quiche" class="recipe-image">
+        
+        <div class="card-content">
+          <div class="wine-badge">🍷 Medium</div>
+          <h3 class="recipe-title">Quiche Lorraine</h3>
+          <p class="recipe-type">Entrante / Horno</p>
+          <div class="spacer"></div>
+          <button onclick="askForRecipe('Quiche tipo Lorraine')" class="btn-ask">Pedir Receta a Ana</button>
+        </div>
+      </article>
+
+      <article class="recipe-card" data-vino="cream">
+        <img src="img_recetas/torrijas.jpg" alt="torrijas" class="recipe-image">
+        
+        <div class="card-content">
+          <div class="wine-badge">🍷 Cream</div>
+          <h3 class="recipe-title">Torrijas Tradicionales</h3>
+          <p class="recipe-type">Postre / Tradicional</p>
+          <div class="spacer"></div>
+          <button onclick="askForRecipe('Torrijas')" class="btn-ask">Pedir Receta a Ana</button>
+        </div>
+      </article>
+
+      <article class="recipe-card" data-vino="fino">
+        <img src="img_recetas/rigatoni_de_espelta_con_higado_de_pollo_puerro_y_salvia.jpg" alt="rigatoni de espelta" class="recipe-image">
+        <div class="card-content">
+          <div class="wine-badge">🍷 Fino</div>
+          <h3 class="recipe-title">Rigatoni de Espelta con Hígado de Pollo, Puerro y Salvia</h3>
+          <p class="recipe-type">Plato Principal / Pasta y Carne</p>
+          <div class="spacer"></div>
+          <button onclick="askForRecipe('Rigatoni de Espelta con Hígado de Pollo, Puerro y Salvia')" class="btn-ask">Pedir Receta a Ana</button>
+        </div>
+      </article>
+
+      <article class="recipe-card" data-vino="pedro ximenez">
+        <img src="img_recetas/mousse_de_chocolate_con_nueces_ahumadas_y_sorbete_de_frambuesa_y_albahaca.jpg" alt="mousse de chocolate" class="recipe-image">
+        <div class="card-content">
+          <div class="wine-badge">🍷 Pedro Ximénez</div>
+          <h3 class="recipe-title">Mousse de Chocolate con Nueces Ahumadas y Sorbete de Frambuesa y Albahaca</h3>
+          <p class="recipe-type">Postre / Alta Repostería</p>
+          <div class="spacer"></div>
+          <button onclick="askForRecipe('Mousse de Chocolate con Nueces Ahumadas y Sorbete de Frambuesa y Albahaca')" class="btn-ask">Pedir Receta a Ana</button>
+        </div>
+      </article>
+
+      <article class="recipe-card" data-vino="cream">
+        <img src="img_recetas/churros_con_azucar_y_canela.jpg" alt="churros" class="recipe-image">
+        
+        <div class="card-content">
+          <div class="wine-badge">🍷 Cream</div>
+          <h3 class="recipe-title">Churros con Azúcar y Canela</h3>
+          <p class="recipe-type">Postre / Tradicional</p>
+          <div class="spacer"></div>
+          <button onclick="askForRecipe('Churros con Azúcar y Canela')" class="btn-ask">Pedir Receta a Ana</button>
+        </div>
+      </article>
+
+      <article class="recipe-card" data-vino="fino">
+        <img src="img_recetas/cucharitas_de_hojaldre_con_escabeche_de_perdiz_y_hummus_rojo.jpg" alt="escabeche de perdiz" class="recipe-image">
+        
+        <div class="card-content">
+          <div class="wine-badge">🍷 Fino</div>
+          <h3 class="recipe-title">Cucharitas de Hojaldre con Escabeche de Perdiz y Hummus Rojo</h3>
+          <p class="recipe-type">Aperitivo / Carne</p>
+          <div class="spacer"></div>
+          <button onclick="askForRecipe('Cucharitas de Hojaldre con Escabeche de Perdiz y Hummus Rojo')" class="btn-ask">Pedir Receta a Ana</button>
+        </div>
+      </article>
+
+      <article class="recipe-card" data-vino="oloroso">
+        <img src="img_recetas/rinones_de_conejo_al_jerez_con_pure_de_batata.jpg" alt="riñones de conejo" class="recipe-image">
+        
+        <div class="card-content">
+          <div class="wine-badge">🍷 Oloroso</div>
+          <h3 class="recipe-title">Riñones de Conejo al Jerez con Puré de Batata Asada</h3>
+          <p class="recipe-type">Plato Principal / Casquería</p>
+          <div class="spacer"></div>
+          <button onclick="askForRecipe('Riñones de Conejo al Jerez con Puré de Batata Asada')" class="btn-ask">Pedir Receta a Ana</button>
+        </div>
+      </article>
+
+      <article class="recipe-card" data-vino="cream">
+        <img src="img_recetas/new_york_cheesecake_tarta_de_queso_horneada.jpg" alt="cheesecake" class="recipe-image">
+        
+        <div class="card-content">
+          <div class="wine-badge">🍷 Cream</div>
+          <h3 class="recipe-title">New York Cheesecake (Tarta de Queso Horneada)</h3>
+          <p class="recipe-type">Postre / Repostería</p>
+          <div class="spacer"></div>
+          <button onclick="askForRecipe('New York Cheesecake (Tarta de Queso Horneada)')" class="btn-ask">Pedir Receta a Ana</button>
+        </div>
+      </article>
+
+      <article class="recipe-card" data-vino="palo cortado">
+        <img src="img_recetas/garbanzos_con_calabaza_acelgas_y_niscalos.jpg" alt="garbanzos guiso" class="recipe-image">
+        
+        <div class="card-content">
+          <div class="wine-badge">🍷 Palo Cortado</div>
+          <h3 class="recipe-title">Garbanzos con Calabaza y Níscalos</h3>
+          <p class="recipe-type">Plato Principal / Guiso</p>
+          <div class="spacer"></div>
+          <button onclick="askForRecipe('Garbanzos con Calabaza y Níscalos')" class="btn-ask">Pedir Receta a Ana</button>
+        </div>
+      </article>
+
+      <article class="recipe-card" data-vino="fino">
+        <img src="img_recetas/ensalada_de_queso_de_cabra_y_fresas.jpg" alt="ensalada queso cabra" class="recipe-image">
+        
+        <div class="card-content">
+          <div class="wine-badge">🍷 Fino</div>
+          <h3 class="recipe-title">Ensalada de Queso de Cabra y Fresas</h3>
+          <p class="recipe-type">Entrante / Ensalada</p>
+          <div class="spacer"></div>
+          <button onclick="askForRecipe('Ensalada de Queso de Cabra y Fresas')" class="btn-ask">Pedir Receta a Ana</button>
+        </div>
+      </article>
+
+      <article class="recipe-card" data-vino="manzanilla">
+        <img src="img_recetas/lomo_de_atun_de_barbate_al_estilo_manzanilla_alegria.jpg" alt="atun barbate" class="recipe-image">
+        
+        <div class="card-content">
+          <div class="wine-badge">🍷 Manzanilla</div>
+          <h3 class="recipe-title">Lomo de Atún de Barbate al Estilo Manzanilla Alegría</h3>
+          <p class="recipe-type">Entrante / Pescado</p>
+          <div class="spacer"></div>
+          <button onclick="askForRecipe('Lomo de Atún de Barbate al Estilo Manzanilla Alegría')" class="btn-ask">Pedir Receta a Ana</button>
+        </div>
+      </article>
+
+      <!-- RECETA: Roscón de Almendras y Merengue -->
+      <article class="recipe-card" data-vino="cream">
+        <img src="img_recetas/roscon_de_almendras_y_merengue.jpg" alt="Roscón de almendras y merengue" class="recipe-image">
+        
+        <div class="card-content">
+          <div class="wine-badge">🍷 Pale Cream</div>
+          <h3 class="recipe-title">Roscón de Almendras y Merengue</h3>
+          <p class="recipe-type">Postre / Repostería</p>
+          <div class="spacer"></div>
+          <button onclick="askForRecipe('Roscón de Almendras y Merengue')" class="btn-ask">Pedir Receta a Ana</button>
+        </div>
+      </article>
+
+      <!-- RECETA: Gambas Picantes Fritas al Curry -->
+      <article class="recipe-card" data-vino="medium">
+        <img src="img_recetas/gambas_picantes_fritas_al_curry.jpg" alt="Gambas picantes al curry" class="recipe-image">
+        
+        <div class="card-content">
+          <div class="wine-badge">🍷 Medium</div>
+          <h3 class="recipe-title">Gambas Picantes Fritas al Curry</h3>
+          <p class="recipe-type">Entrante / Tapa Caliente</p>
+          <div class="spacer"></div>
+          <button onclick="askForRecipe('Gambas Picantes Fritas al Curry')" class="btn-ask">Pedir Receta a Ana</button>
+        </div>
+      </article>
+
+      <!-- RECETA: Crema Catalana -->
+      <article class="recipe-card" data-vino="cream">
+        <img src="img_recetas/crema_catalana.jpg" alt="Crema catalana" class="recipe-image">
+        
+        <div class="card-content">
+          <div class="wine-badge">🍷 Cream</div>
+          <h3 class="recipe-title">Crema Catalana</h3>
+          <p class="recipe-type">Postre / Tradicional</p>
+          <div class="spacer"></div>
+          <button onclick="askForRecipe('Crema Catalana')" class="btn-ask">Pedir Receta a Ana</button>
+        </div>
+      </article>
+
+      <!-- RECETA: Pastel de Calabaza y Nueces Pecanas (Pumpkin Pie) -->
+      <article class="recipe-card" data-vino="moscatel">
+        <img src="img_recetas/pastel_de_calabaza_y_nueces_pecanas_pumpkin_pie.jpg" alt="Pastel de calabaza" class="recipe-image">
+        
+        <div class="card-content">
+          <div class="wine-badge">🍷 Moscatel</div>
+          <h3 class="recipe-title">Pastel de Calabaza y Nueces Pecanas (Pumpkin Pie)</h3>
+          <p class="recipe-type">Postre / Repostería</p>
+          <div class="spacer"></div>
+          <button onclick="askForRecipe('Pastel de Calabaza y Nueces Pecanas')" class="btn-ask">Pedir Receta a Ana</button>
+        </div>
+      </article>
+
+      <!-- RECETA: Galletas de Almendra y Limón -->
+      <article class="recipe-card" data-vino="moscatel">
+        <img src="img_recetas/galletas_de_almendra_y_limon.jpg" alt="Galletas de almendra" class="recipe-image">
+        
+        <div class="card-content">
+          <div class="wine-badge">🍷 Moscatel</div>
+          <h3 class="recipe-title">Galletas de Almendra y Limón</h3>
+          <p class="recipe-type">Postre / Repostería (Petits Fours)</p>
+          <div class="spacer"></div>
+          <button onclick="askForRecipe('Galletas de Almendra y Limón')" class="btn-ask">Pedir Receta a Ana</button>
+        </div>
+      </article>
+
+      <!-- RECETA: Rolls de Chorizo Crujiente -->
+      <article class="recipe-card" data-vino="amontillado">
+        <img src="img_recetas/rolls_de_chorizo_crujiente.jpg" alt="Rolls de chorizo" class="recipe-image">
+        
+        <div class="card-content">
+          <div class="wine-badge">🍷 Amontillado</div>
+          <h3 class="recipe-title">Rolls de Chorizo Crujiente</h3>
+          <p class="recipe-type">Aperitivo / Tapa</p>
+          <div class="spacer"></div>
+          <button onclick="askForRecipe('Rolls de Chorizo Crujiente')" class="btn-ask">Pedir Receta a Ana</button>
+        </div>
+      </article>
+
+      <!-- RECETA: Aperitivo de Queso de Cabra con Frutos Secos y Dátiles -->
+      <article class="recipe-card" data-vino="amontillado">
+        <img src="img_recetas/aperitivo_de_queso_de_cabra_con_frutos_secos_y_datiles.jpg" alt="Aperitivo queso cabra" class="recipe-image">
+        
+        <div class="card-content">
+          <div class="wine-badge">🍷 Amontillado</div>
+          <h3 class="recipe-title">Aperitivo de Queso de Cabra con Frutos Secos y Dátiles</h3>
+          <p class="recipe-type">Aperitivo / Tapa Fría</p>
+          <div class="spacer"></div>
+          <button onclick="askForRecipe('Aperitivo de Queso de Cabra con Frutos Secos y Dátiles')" class="btn-ask">Pedir Receta a Ana</button>
+        </div>
+      </article>
+
+      <!-- RECETA: Bolitas de Salchicha con Puré de Chirivía, Verduras Asadas y Salsa al Oloroso -->
+      <article class="recipe-card" data-vino="oloroso">
+        <img src="img_recetas/bolitas_de_salchicha_con_pure_de_chirivia_verduras_asadas_y_salsa_al_oloroso.jpg" alt="Bolitas de salchicha" class="recipe-image">
+        
+        <div class="card-content">
+          <div class="wine-badge">🍷 Oloroso</div>
+          <h3 class="recipe-title">Bolitas de Salchicha con Puré de Chirivía, Verduras Asadas y Salsa al Oloroso</h3>
+          <p class="recipe-type">Plato Principal / Carne y Verduras</p>
+          <div class="spacer"></div>
+          <button onclick="askForRecipe('Bolitas de Salchicha con Puré de Chirivía, Verduras Asadas y Salsa al Oloroso')" class="btn-ask">Pedir Receta a Ana</button>
+        </div>
+      </article>
+
+      <!-- RECETA: Vieiras a la Gallega (Tradicional) -->
+      <article class="recipe-card" data-vino="manzanilla">
+        <img src="img_recetas/vieiras_a_la_gallega_tradicional.jpg" alt="Vieiras a la gallega" class="recipe-image">
+        
+        <div class="card-content">
+          <div class="wine-badge">🍷 Manzanilla</div>
+          <h3 class="recipe-title">Vieiras a la Gallega (Tradicional)</h3>
+          <p class="recipe-type">Entrante / Marisco</p>
+          <div class="spacer"></div>
+          <button onclick="askForRecipe('Vieiras a la Gallega')" class="btn-ask">Pedir Receta a Ana</button>
+        </div>
+      </article>
+
+      <!-- RECETA: Dumplings de Cerdo y Cebollino (Estilo Dim Sum) -->
+      <article class="recipe-card" data-vino="manzanilla">
+        <img src="img_recetas/dumplings_de_cerdo_y_cebollino_estilo_dim_sum.jpg" alt="Dumplings de cerdo" class="recipe-image">
+        
+        <div class="card-content">
+          <div class="wine-badge">🍷 Manzanilla</div>
+          <h3 class="recipe-title">Dumplings de Cerdo y Cebollino (Estilo Dim Sum)</h3>
+          <p class="recipe-type">Entrante / Tapa Internacional</p>
+          <div class="spacer"></div>
+          <button onclick="askForRecipe('Dumplings de Cerdo y Cebollino')" class="btn-ask">Pedir Receta a Ana</button>
+        </div>
+      </article>
+
+      <!-- RECETA: Tarta Fría de Queso y Melocotón Confitado -->
+      <article class="recipe-card" data-vino="cream">
+        <img src="img_recetas/tarta_fria_de_queso_y_melocoton_confitado.jpg" alt="Tarta fría de queso" class="recipe-image">
+        
+        <div class="card-content">
+          <div class="wine-badge">🍷 Cream</div>
+          <h3 class="recipe-title">Tarta Fría de Queso y Melocotón Confitado</h3>
+          <p class="recipe-type">Postre / Tarta Fría</p>
+          <div class="spacer"></div>
+          <button onclick="askForRecipe('Tarta Fría de Queso y Melocotón Confitado')" class="btn-ask">Pedir Receta a Ana</button>
+        </div>
+      </article>
+
+      <!-- RECETA: Double Cheese Burger con Cebolla Caramelizada -->
+      <article class="recipe-card" data-vino="oloroso">
+        <img src="img_recetas/double_cheese_burger_con_cebolla_caramelizada.jpg" alt="Double cheese burger" class="recipe-image">
+        
+        <div class="card-content">
+          <div class="wine-badge">🍷 Oloroso</div>
+          <h3 class="recipe-title">Double Cheese Burger con Cebolla Caramelizada</h3>
+          <p class="recipe-type">Plato Principal / Carne</p>
+          <div class="spacer"></div>
+          <button onclick="askForRecipe('Double Cheese Burger con Cebolla Caramelizada')" class="btn-ask">Pedir Receta a Ana</button>
+        </div>
+      </article>
+
+      <!-- RECETA: Castaña del Courel con Hinojo Confitado y Espuma Balsámica -->
+      <article class="recipe-card" data-vino="manzanilla">
+        <img src="img_recetas/castana_del_courel_con_hinojo_confitado_y_espuma_balsamica.jpg" alt="Castaña del courel" class="recipe-image">
+        
+        <div class="card-content">
+          <div class="wine-badge">🍷 Manzanilla</div>
+          <h3 class="recipe-title">Castaña del Courel con Hinojo Confitado y Espuma Balsámica</h3>
+          <p class="recipe-type">Entrante / Alta Cocina (Otoño)</p>
+          <div class="spacer"></div>
+          <button onclick="askForRecipe('Castaña del Courel con Hinojo Confitado y Espuma Balsámica')" class="btn-ask">Pedir Receta a Ana</button>
+        </div>
+      </article>
+
+      <!-- RECETA: Boletus al Ajo Carretero -->
+      <article class="recipe-card" data-vino="amontillado">
+        <img src="img_recetas/boletus_al_ajo_carretero.jpg" alt="Boletus al ajo carretero" class="recipe-image">
+        
+        <div class="card-content">
+          <div class="wine-badge">🍷 Amontillado</div>
+          <h3 class="recipe-title">Boletus al Ajo Carretero</h3>
+          <p class="recipe-type">Entrante / Micología de Autor</p>
+          <div class="spacer"></div>
+          <button onclick="askForRecipe('Boletus al Ajo Carretero')" class="btn-ask">Pedir Receta a Ana</button>
+        </div>
+      </article>
+
+      <!-- RECETA: Almendra salada, coca de soja al Brandy de Jerez y Limón -->
+      <article class="recipe-card" data-vino="oloroso">
+        <img src="img_recetas/almendra_salada_coca_de_soja_al_brandy_de_jerez_y_limon.jpg" alt="Almendra salada y coca de soja" class="recipe-image">
+        
+        <div class="card-content">
+          <div class="wine-badge">🍷 Oloroso</div>
+          <h3 class="recipe-title">Almendra salada, coca de soja al Brandy de Jerez y Limón</h3>
+          <p class="recipe-type">Postre de Autor (Alta Repostería)</p>
+          <div class="spacer"></div>
+          <button onclick="askForRecipe('Almendra salada, coca de soja al Brandy de Jerez y Limón')" class="btn-ask">Pedir Receta a Ana</button>
+        </div>
+      </article>
+
+      <!-- RECETA: Bao de Conejo con Salsa de Chocolate y Granada -->
+      <article class="recipe-card" data-vino="oloroso">
+        <img src="img_recetas/bao_de_conejo_con_salsa_de_chocolate_y_granada.jpg" alt="Bao de conejo" class="recipe-image">
+        
+        <div class="card-content">
+          <div class="wine-badge">🍷 Oloroso</div>
+          <h3 class="recipe-title">Bao de Conejo con Salsa de Chocolate y Granada</h3>
+          <p class="recipe-type">Cocina Fusión / Tapa</p>
+          <div class="spacer"></div>
+          <button onclick="askForRecipe('Bao de Conejo con Salsa de Chocolate y Granada')" class="btn-ask">Pedir Receta a Ana</button>
+        </div>
+      </article>
+
+      <!-- RECETA: Hermanamiento de Amontillado y Fondillón (Atún, Sangatxo y Fermentados) -->
+      <article class="recipe-card" data-vino="amontillado">
+        <img src="img_recetas/hermanamiento_de_amontillado_y_fondillon_atun_sangatxo_y_fermentados.jpg" alt="Atún y sangatxo" class="recipe-image">
+        
+        <div class="card-content">
+          <div class="wine-badge">🍷 Amontillado Viejo</div>
+          <h3 class="recipe-title">Hermanamiento de Amontillado y Fondillón (Atún, Sangatxo y Fermentados)</h3>
+          <p class="recipe-type">Alta Cocina de Autor / Mar y Montaña</p>
+          <div class="spacer"></div>
+          <button onclick="askForRecipe('Hermanamiento de Amontillado y Fondillón')" class="btn-ask">Pedir Receta a Ana</button>
+        </div>
+      </article>
+
+      <!-- RECETA: Escabeche de Aceitunas, Tagarninas y Langostinos de Sanlúcar -->
+      <article class="recipe-card" data-vino="manzanilla">
+        <img src="img_recetas/escabeche_de_aceitunas_tagarninas_y_langostinos_de_sanlucar.jpg" alt="Escabeche de aceitunas" class="recipe-image">
+        
+        <div class="card-content">
+          <div class="wine-badge">🍷 Manzanilla</div>
+          <h3 class="recipe-title">Escabeche de Aceitunas, Tagarninas y Langostinos de Sanlúcar</h3>
+          <p class="recipe-type">Entrante de Autor (Alta Cocina)</p>
+          <div class="spacer"></div>
+          <button onclick="askForRecipe('Escabeche de Aceitunas, Tagarninas y Langostinos de Sanlúcar')" class="btn-ask">Pedir Receta a Ana</button>
+        </div>
+      </article>
+
+      <!-- RECETA: Solomillo Aberdeen Angus "Asado Rosa" con Esencia de Bota de Oloroso -->
+      <article class="recipe-card" data-vino="oloroso">
+        <img src="img_recetas/solomillo_aberdeen_angus_asado_rosa_con_esencia_de_bota_de_oloroso.jpg" alt="Solomillo aberdeen angus" class="recipe-image">
+        
+        <div class="card-content">
+          <div class="wine-badge">🍷 Oloroso</div>
+          <h3 class="recipe-title">Solomillo Aberdeen Angus "Asado Rosa" con Esencia de Bota de Oloroso</h3>
+          <p class="recipe-type">Plato Principal de Autor (Alta Gastronomía)</p>
+          <div class="spacer"></div>
+          <button onclick="askForRecipe('Solomillo Aberdeen Angus Asado Rosa con Esencia de Bota de Oloroso')" class="btn-ask">Pedir Receta a Ana</button>
+        </div>
+      </article>
+
+      <!-- RECETA: Gofres de calabaza con crema de caramelo al Pedro Ximénez -->
+      <article class="recipe-card" data-vino="pedro ximenez">
+        <img src="img_recetas/gofres_de_calabaza_con_crema_de_caramelo_al_pedro_ximenez.jpg" alt="Gofres de calabaza" class="recipe-image">
+        
+        <div class="card-content">
+          <div class="wine-badge">🍷 Pedro Ximénez</div>
+          <h3 class="recipe-title">Gofres de calabaza con crema de caramelo al Pedro Ximénez</h3>
+          <p class="recipe-type">Postre / Desayuno Gourmet</p>
+          <div class="spacer"></div>
+          <button onclick="askForRecipe('Gofres de calabaza con crema de caramelo al Pedro Ximénez')" class="btn-ask">Pedir Receta a Ana</button>
+        </div>
+      </article>
+
+      <!-- RECETA: Uni Pasta con rebozuelo -->
+      <article class="recipe-card" data-vino="fino">
+        <img src="img_recetas/uni_pasta_con_rebozuelo.jpg" alt="Uni Pasta con rebozuelo" class="recipe-image">
+        
+        <div class="card-content">
+          <div class="wine-badge">🍷 Fino</div>
+          <h3 class="recipe-title">Uni Pasta con rebozuelo</h3>
+          <p class="recipe-type">Pasta / Cocina de Autor</p>
+          <div class="spacer"></div>
+          <button onclick="askForRecipe('Uni Pasta con rebozuelo')" class="btn-ask">Pedir Receta a Ana</button>
+        </div>
+      </article>
+
+      <!-- RECETA: Pastel de Mango y Queso -->
+      <article class="recipe-card" data-vino="moscatel">
+        <img src="img_recetas/pastel_de_mango_y_queso.jpg" alt="Pastel de Mango y Queso" class="recipe-image">
+        
+        <div class="card-content">
+          <div class="wine-badge">🍷 Moscatel</div>
+          <h3 class="recipe-title">Pastel de Mango y Queso</h3>
+          <p class="recipe-type">Postre / Tarta Fría</p>
+          <div class="spacer"></div>
+          <button onclick="askForRecipe('Pastel de Mango y Queso')" class="btn-ask">Pedir Receta a Ana</button>
+        </div>
+      </article>
+
+      <!-- RECETA: Tarta de Limón -->
+      <article class="recipe-card" data-vino="moscatel">
+        <img src="img_recetas/tarta_de_limon.jpg" alt="Tarta de Limón" class="recipe-image">
+        
+        <div class="card-content">
+          <div class="wine-badge">🍷 Moscatel</div>
+          <h3 class="recipe-title">Tarta de Limón</h3>
+          <p class="recipe-type">Postre</p>
+          <div class="spacer"></div>
+          <button onclick="askForRecipe('Tarta de Limón')" class="btn-ask">Pedir Receta a Ana</button>
+        </div>
+      </article>
+
+      <!-- RECETA: Tarta de Santiago -->
+      <article class="recipe-card" data-vino="pedro ximenez">
+        <img src="img_recetas/tarta_de_santiago.jpg" alt="Tarta de Santiago" class="recipe-image">
+        
+        <div class="card-content">
+          <div class="wine-badge">🍷 Pedro Ximénez</div>
+          <h3 class="recipe-title">Tarta de Santiago</h3>
+          <p class="recipe-type">Postre Tradicional</p>
+          <div class="spacer"></div>
+          <button onclick="askForRecipe('Tarta de Santiago')" class="btn-ask">Pedir Receta a Ana</button>
+        </div>
+      </article>
+
+      <!-- RECETA: Tarta de Oreo -->
+      <article class="recipe-card" data-vino="pedro ximenez">
+        <img src="img_recetas/tarta_de_oreo.jpg" alt="Tarta de Oreo" class="recipe-image">
+        
+        <div class="card-content">
+          <div class="wine-badge">🍷 Pedro Ximénez</div>
+          <h3 class="recipe-title">Tarta de Oreo</h3>
+          <p class="recipe-type">Postre / Tarta Fría</p>
+          <div class="spacer"></div>
+          <button onclick="askForRecipe('Tarta de Oreo')" class="btn-ask">Pedir Receta a Ana</button>
+        </div>
+      </article>
+
+      <!-- RECETA: Crostini con mermelada de bacon y camarones -->
+      <article class="recipe-card" data-vino="amontillado">
+        <img src="img_recetas/crostini_con_mermelada_de_bacon_y_camarones.jpg" alt="Crostini con mermelada de bacon" class="recipe-image">
+        
+        <div class="card-content">
+          <div class="wine-badge">🍷 Amontillado</div>
+          <h3 class="recipe-title">Crostini con mermelada de bacon y camarones</h3>
+          <p class="recipe-type">Aperitivo / Tapa</p>
+          <div class="spacer"></div>
+          <button onclick="askForRecipe('Crostini con mermelada de bacon y camarones')" class="btn-ask">Pedir Receta a Ana</button>
+        </div>
+      </article>
+
+      <!-- RECETA: Canelones de pato con crema de patata y setas -->
+      <article class="recipe-card" data-vino="amontillado">
+        <img src="img_recetas/canelones_de_pato_con_crema_de_patata_y_setas.jpg" alt="Canelones de pato" class="recipe-image">
+        
+        <div class="card-content">
+          <div class="wine-badge">🍷 Amontillado</div>
+          <h3 class="recipe-title">Canelones de pato con crema de patata y setas</h3>
+          <p class="recipe-type">Plato Principal</p>
+          <div class="spacer"></div>
+          <button onclick="askForRecipe('Canelones de pato con crema de patata y setas')" class="btn-ask">Pedir Receta a Ana</button>
+        </div>
+      </article>
+
+      <!-- RECETA: Ajoblanco -->
+      <article class="recipe-card" data-vino="amontillado">
+        <img src="img_recetas/ajoblanco.jpg" alt="Ajoblanco" class="recipe-image">
+        
+        <div class="card-content">
+          <div class="wine-badge">🍷 Amontillado</div>
+          <h3 class="recipe-title">Ajoblanco</h3>
+          <p class="recipe-type">Sopa Fría / Tradicional</p>
+          <div class="spacer"></div>
+          <button onclick="askForRecipe('Ajoblanco')" class="btn-ask">Pedir Receta a Ana</button>
+        </div>
+      </article>
+
+      <!-- RECETA: Migas -->
+      <article class="recipe-card" data-vino="amontillado">
+        <img src="img_recetas/migas.jpg" alt="Migas" class="recipe-image">
+        
+        <div class="card-content">
+          <div class="wine-badge">🍷 Amontillado</div>
+          <h3 class="recipe-title">Migas</h3>
+          <p class="recipe-type">Plato Tradicional / Suculento</p>
+          <div class="spacer"></div>
+          <button onclick="askForRecipe('Migas')" class="btn-ask">Pedir Receta a Ana</button>
+        </div>
+      </article>
+
+      <!-- RECETA: Crema de Mejillones -->
+      <article class="recipe-card" data-vino="fino">
+        <img src="img_recetas/crema_de_mejillones.jpg" alt="Crema de Mejillones" class="recipe-image">
+        
+        <div class="card-content">
+          <div class="wine-badge">🍷 Fino</div>
+          <h3 class="recipe-title">Crema de Mejillones</h3>
+          <p class="recipe-type">Entrante / Mariscos</p>
+          <div class="spacer"></div>
+          <button onclick="askForRecipe('Crema de Mejillones')" class="btn-ask">Pedir Receta a Ana</button>
+        </div>
+      </article>
+
+      <!-- RECETA: Besugo de Cabeza Dorada al estilo de Cádiz -->
+      <article class="recipe-card" data-vino="fino">
+        <img src="img_recetas/besugo_de_cabeza_dorada_al_estilo_de_cadiz.jpg" alt="Besugo de Cabeza Dorada" class="recipe-image">
+        
+        <div class="card-content">
+          <div class="wine-badge">🍷 Fino</div>
+          <h3 class="recipe-title">Besugo de Cabeza Dorada al estilo de Cádiz</h3>
+          <p class="recipe-type">Pescado / Plato Principal</p>
+          <div class="spacer"></div>
+          <button onclick="askForRecipe('Besugo de Cabeza Dorada al estilo de Cádiz')" class="btn-ask">Pedir Receta a Ana</button>
+        </div>
+      </article>
+
+      <!-- RECETA: Croquetas de Bacalao -->
+      <article class="recipe-card" data-vino="fino">
+        <img src="img_recetas/croquetas_de_bacalao.jpg" alt="Croquetas de Bacalao" class="recipe-image">
+        
+        <div class="card-content">
+          <div class="wine-badge">🍷 Fino</div>
+          <h3 class="recipe-title">Croquetas de Bacalao</h3>
+          <p class="recipe-type">Aperitivo / Tapa</p>
+          <div class="spacer"></div>
+          <button onclick="askForRecipe('Croquetas de Bacalao')" class="btn-ask">Pedir Receta a Ana</button>
+        </div>
+      </article>
+
+      <!-- RECETA: Tortilla de Patatas -->
+      <article class="recipe-card" data-vino="fino">
+        <img src="img_recetas/tortilla_de_patatas.jpg" alt="Tortilla de Patatas" class="recipe-image">
+        
+        <div class="card-content">
+          <div class="wine-badge">🍷 Fino</div>
+          <h3 class="recipe-title">Tortilla de Patatas</h3>
+          <p class="recipe-type">Plato Tradicional Español / Básico</p>
+          <div class="spacer"></div>
+          <button onclick="askForRecipe('Tortilla de Patatas')" class="btn-ask">Pedir Receta a Ana</button>
+        </div>
+      </article>
+
+      <!-- RECETA: Paella de Marisco -->
+      <article class="recipe-card" data-vino="manzanilla">
+        <img src="img_recetas/paella_de_marisco.jpg" alt="Paella de Marisco" class="recipe-image">
+        
+        <div class="card-content">
+          <div class="wine-badge">🍷 Manzanilla</div>
+          <h3 class="recipe-title">Paella de Marisco</h3>
+          <p class="recipe-type">Arroz / Plato Principal</p>
+          <div class="spacer"></div>
+          <button onclick="askForRecipe('Paella de Marisco')" class="btn-ask">Pedir Receta a Ana</button>
+        </div>
+      </article>
+
+      <!-- RECETA: Salmorejo -->
+      <article class="recipe-card" data-vino="manzanilla">
+        <img src="img_recetas/salmorejo.jpg" alt="Salmorejo" class="recipe-image">
+        
+        <div class="card-content">
+          <div class="wine-badge">🍷 Manzanilla</div>
+          <h3 class="recipe-title">Salmorejo</h3>
+          <p class="recipe-type">Plato Básico Andaluz / Sopa Fría</p>
+          <div class="spacer"></div>
+          <button onclick="askForRecipe('Salmorejo')" class="btn-ask">Pedir Receta a Ana</button>
+        </div>
+      </article>
+
+      <!-- RECETA: Tortillitas de camarones -->
+      <article class="recipe-card" data-vino="manzanilla">
+        <img src="img_recetas/tortillitas_de_camarones.jpg" alt="Tortillitas de camarones" class="recipe-image">
+        
+        <div class="card-content">
+          <div class="wine-badge">🍷 Manzanilla</div>
+          <h3 class="recipe-title">Tortillitas de camarones</h3>
+          <p class="recipe-type">Aperitivo Tradicional / Fritura</p>
+          <div class="spacer"></div>
+          <button onclick="askForRecipe('Tortillitas de camarones')" class="btn-ask">Pedir Receta a Ana</button>
+        </div>
+      </article>
+
+      <!-- RECETA: Tartar de salmón y aguacate -->
+      <article class="recipe-card" data-vino="manzanilla">
+        <img src="img_recetas/tartar_de_salmon_y_aguacate.jpg" alt="Tartar de salmón y aguacate" class="recipe-image">
+        
+        <div class="card-content">
+          <div class="wine-badge">🍷 Manzanilla</div>
+          <h3 class="recipe-title">Tartar de salmón y aguacate</h3>
+          <p class="recipe-type">Entrante Frío</p>
+          <div class="spacer"></div>
+          <button onclick="askForRecipe('Tartar de salmón y aguacate')" class="btn-ask">Pedir Receta a Ana</button>
+        </div>
+      </article>
+
+      <!-- RECETA: Calamares fritos -->
+      <article class="recipe-card" data-vino="manzanilla">
+        <img src="img_recetas/calamares_fritos.jpg" alt="Calamares fritos" class="recipe-image">
+        
+        <div class="card-content">
+          <div class="wine-badge">🍷 Manzanilla</div>
+          <h3 class="recipe-title">Calamares fritos</h3>
+          <p class="recipe-type">Aperitivo / Fritura</p>
+          <div class="spacer"></div>
+          <button onclick="askForRecipe('Calamares fritos')" class="btn-ask">Pedir Receta a Ana</button>
+        </div>
+      </article>
+
+      <!-- RECETA: Gambas al ajillo -->
+      <article class="recipe-card" data-vino="fino">
+        <img src="img_recetas/gambas_al_ajillo.jpg" alt="Gambas al ajillo" class="recipe-image">
+        
+        <div class="card-content">
+          <div class="wine-badge">🍷 Fino</div>
+          <h3 class="recipe-title">Gambas al ajillo</h3>
+          <p class="recipe-type">Aperitivo / Tapa Tradicional</p>
+          <div class="spacer"></div>
+          <button onclick="askForRecipe('Gambas al ajillo')" class="btn-ask">Pedir Receta a Ana</button>
+        </div>
+      </article>
+
+      <!-- RECETA: Pestiños -->
+      <article class="recipe-card" data-vino="cream">
+        <img src="img_recetas/pestinos.jpg" alt="Pestiños" class="recipe-image">
+        
+        <div class="card-content">
+          <div class="wine-badge">🍷 Cream</div>
+          <h3 class="recipe-title">Pestiños</h3>
+          <p class="recipe-type">Dulce Tradicional / Repostería</p>
+          <div class="spacer"></div>
+          <button onclick="askForRecipe('Pestiños')" class="btn-ask">Pedir Receta a Ana</button>
+        </div>
+      </article>
+
+
+    </div>
+    <div id="pagination" class="pagination-container"></div>
+  </main>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const searchInput = document.getElementById('searchInput');
+      const filterBtns = document.querySelectorAll('.wine-filters .filter-btn');
+      const recipeCards = Array.from(document.querySelectorAll('.recipe-card'));
+      const paginationContainer = document.getElementById('pagination');
+
+      let currentWineFilter = 'todos';
+      let currentPage = 1;
+      const itemsPerPage = 12; // Número de recetas por página
+
+      function updateDisplay() {
+        const searchTerm = searchInput.value.toLowerCase();
+        
+        // 1. Filtrar las tarjetas por texto y vino
+        const matchedCards = recipeCards.filter(card => {
+          const cardText = card.textContent.toLowerCase();
+          const cardWine = card.getAttribute('data-vino');
+          const matchesText = cardText.includes(searchTerm);
+          const matchesWine = (currentWineFilter === 'todos' || cardWine === currentWineFilter);
+          return matchesText && matchesWine;
+        });
+
+        // 2. Calcular paginación
+        const totalPages = Math.ceil(matchedCards.length / itemsPerPage);
+        if (currentPage > totalPages) currentPage = totalPages || 1;
+
+        // 3. Ocultar todas y mostrar solo las de la página actual
+        recipeCards.forEach(card => card.classList.add('hidden'));
+        
+        const start = (currentPage - 1) * itemsPerPage;
+        const end = start + itemsPerPage;
+        
+        matchedCards.slice(start, end).forEach(card => {
+          card.classList.remove('hidden');
+        });
+
+        renderPagination(totalPages);
+      }
+
+      function renderPagination(totalPages) {
+        paginationContainer.innerHTML = '';
+        if (totalPages <= 1) return;
+
+        // Botón Anterior
+        const prevBtn = document.createElement('button');
+        prevBtn.className = 'page-btn arrow-btn';
+        prevBtn.innerHTML = '‹';
+        prevBtn.disabled = currentPage === 1;
+        prevBtn.onclick = () => { currentPage--; updateDisplay(); window.scrollTo(0, 400); };
+        paginationContainer.appendChild(prevBtn);
+
+        // Números de página
+        for (let i = 1; i <= totalPages; i++) {
+          const btn = document.createElement('button');
+          btn.className = `page-btn ${i === currentPage ? 'active' : ''}`;
+          btn.textContent = i;
+          btn.onclick = () => { currentPage = i; updateDisplay(); window.scrollTo(0, 400); };
+          paginationContainer.appendChild(btn);
+        }
+
+        // Botón Siguiente
+        const nextBtn = document.createElement('button');
+        nextBtn.className = 'page-btn arrow-btn';
+        nextBtn.innerHTML = '›';
+        nextBtn.disabled = currentPage === totalPages;
+        nextBtn.onclick = () => { currentPage++; updateDisplay(); window.scrollTo(0, 400); };
+        paginationContainer.appendChild(nextBtn);
+      }
+
+      // Eventos
+      searchInput.addEventListener('input', () => { currentPage = 1; updateDisplay(); });
+
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          filterBtns.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          currentWineFilter = btn.getAttribute('data-vino');
+          currentPage = 1;
+          updateDisplay();
+        });
+      });
+
+      updateDisplay(); // Ejecución inicial
+    });
+  </script>
+  <script src="recetario.js"></script>
+</body>
+</html>

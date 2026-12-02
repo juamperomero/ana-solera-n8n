@@ -1,0 +1,1409 @@
+{
+  "name": "RAG MARIDAJE",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "chat-maridaje",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -304,
+        1008
+      ],
+      "id": "923b37fb-3ba7-4cf1-84d6-d6e2cdd4f2ff",
+      "name": "Webhook",
+      "webhookId": "66f332cc-0e4f-4ff7-ba21-cb03db9262a2"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({\n  \"respuesta\": $node[\"Set respuesta\"].json.respuesta,\n  \"message_id\": $node[\"Set respuesta\"].json.message_id,\n  \"session_id\": $node[\"Set respuesta\"].json.session_id,\n  \"tenant_id\": $node[\"Set respuesta\"].json.tenant_id,\n  \"intent\": $node[\"Set respuesta\"].json.intent,\n  \"language\": $node[\"Set respuesta\"].json.language,\n  \"canonical_entity\": $node[\"Set respuesta\"].json.canonical_entity,\n  \"agent_type\": $node[\"Set respuesta\"].json.agent_type\n}) }}",
+        "options": {
+          "responseHeaders": {
+            "entries": []
+          }
+        }
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        5296,
+        1024
+      ],
+      "id": "7ea4261a-8939-41ac-b809-3d78bf225d51",
+      "name": "Respond to Webhook"
+    },
+    {
+      "parameters": {
+        "model": "bge-m3:latest"
+      },
+      "type": "@n8n/n8n-nodes-langchain.embeddingsOllama",
+      "typeVersion": 1,
+      "position": [
+        3120,
+        1680
+      ],
+      "id": "f2f2ee13-e2db-4227-bfeb-f0b41f9205e5",
+      "name": "Embeddings Ollama"
+    },
+    {
+      "parameters": {
+        "model": "qwen2.5:7b",
+        "options": {
+          "temperature": 0,
+          "numCtx": 8192,
+          "numPredict": 512
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOllama",
+      "typeVersion": 1,
+      "position": [
+        2864,
+        2176
+      ],
+      "id": "caf7eb09-a31d-4772-980c-28e6fc1360eb",
+      "name": "Ollama Chat Model Fast"
+    },
+    {
+      "parameters": {
+        "model": "qwen2.5:14b",
+        "options": {
+          "temperature": 0.2,
+          "topP": 0.8,
+          "numCtx": 8192,
+          "numPredict": -1
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOllama",
+      "typeVersion": 1,
+      "position": [
+        2864,
+        1824
+      ],
+      "id": "b02ca939-a19a-400c-82f4-f021759d5df8",
+      "name": "Ollama Chat Model Main"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.category }}",
+                    "rightValue": "MARIDAJE_DIRECTO",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "8de8a147-9a49-4005-9af8-5708a9b76320"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "MARIDAJE_DIRECTO"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.category }}",
+                    "rightValue": "CONSULTA_TECNICA_COMPARATIVA",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "b6de3c5f-7dff-4788-94ac-508a6d9cba5a"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "CONSULTA_TECNICA_COMPARATIVA"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.category }}",
+                    "rightValue": "MARIDAJE_INVERSO",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "21c76abc-3d7c-4aba-b90b-5ae969dff687"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "MARIDAJE_INVERSO"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.category }}",
+                    "rightValue": "CONSULTA_TECNICA_ATOMICA",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "95ab7d84-152f-42ff-b3f7-62ce8e005a9e"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "CONSULTA_TECNICA_ATOMICA"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.category }}",
+                    "rightValue": "RECETA",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "f48ade8c-df8e-49fc-8325-f479c1e54984"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "RECETA"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.category }}",
+                    "rightValue": "OTRO",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "c0dbcf73-3111-4f19-adc6-b456f5c9670e"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "OTRO"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        2000,
+        928
+      ],
+      "id": "8f128d3c-f4c0-4099-b5ea-ec62cfa5a266",
+      "name": "Switch"
+    },
+    {
+      "parameters": {
+        "mode": "retrieve-as-tool",
+        "toolDescription": "HERRAMIENTA OBLIGATORIA. Busca maridajes de Vinos de Jerez para un alimento, plato o categoría. La base está en español. Pasa ÚNICAMENTE el nombre del alimento o plato a buscar como texto plano, sin formato JSON. Ejemplos de búsqueda: jamon iberico, pescado frito, lubina pescado.",
+        "qdrantCollection": {
+          "__rl": true,
+          "value": "maridajes",
+          "mode": "list",
+          "cachedResultName": "maridajes"
+        },
+        "topK": 6,
+        "options": {
+          "contentPayloadKey": "pageContent",
+          "metadataPayloadKey": "metadata"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreQdrant",
+      "typeVersion": 1.3,
+      "position": [
+        3120,
+        512
+      ],
+      "id": "d88aa7eb-c17e-4ad6-a16e-5dd16cca62b2",
+      "name": "tool_vinos"
+    },
+    {
+      "parameters": {
+        "mode": "retrieve-as-tool",
+        "toolDescription": "HERRAMIENTA OBLIGATORIA. Busca  la ficha técnica y de maridaje de un vino concreto de Jerez. La base está en español. Pasa ÚNICAMENTE el nombre del alimento o plato a buscar como texto plano, sin formato JSON. Ejemplos de búsqueda: manzanilla, oloroso, pedro ximenez.",
+        "qdrantCollection": {
+          "__rl": true,
+          "value": "ficha_completa",
+          "mode": "list",
+          "cachedResultName": "ficha_completa"
+        },
+        "topK": 1,
+        "options": {
+          "contentPayloadKey": "pageContent",
+          "metadataPayloadKey": "metadata"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreQdrant",
+      "typeVersion": 1.3,
+      "position": [
+        3120,
+        864
+      ],
+      "id": "fe67d09f-89ec-4f63-af5a-d0d2c8f92e48",
+      "name": "tool_vinos_comida"
+    },
+    {
+      "parameters": {
+        "mode": "retrieve-as-tool",
+        "toolDescription": "Buscar recetas de cocina. Úsala solo cuando el usuario pide una receta, ingredientes o pasos. La base está en español. Input obligatorio: nombre del plato o consulta breve en español, minúsculas y sin tildes. Se recomienda probar primero la entidad canónica y luego una variante española si existe. Ejemplos: albondigas, receta albondigas, pescado frito, frituras de pescado.\n\n",
+        "qdrantCollection": {
+          "__rl": true,
+          "value": "recetas",
+          "mode": "list",
+          "cachedResultName": "recetas"
+        },
+        "topK": 1,
+        "options": {
+          "contentPayloadKey": "pageContent",
+          "metadataPayloadKey": "metadata"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreQdrant",
+      "typeVersion": 1.3,
+      "position": [
+        3120,
+        1248
+      ],
+      "id": "a5f5a409-5331-45d4-9644-c565406e0a21",
+      "name": "tool_recetas"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=DATOS DE LA CONSULTA:\n- Consulta original del usuario: {{ $json.message }}\n- Búsqueda principal: {{ $json.search_query_es }}\n- Búsqueda de respaldo: {{ $json.canonical_entity_es }}\n- Búsqueda alternativa: {{ $json.search_query_es_alt }}\n- Última entidad de contexto: {{ $json.last_entity_es }}\n- Categoría: {{ $json.category }}\n- ¿Es anafórica?: {{ $json.is_anaphoric }}\n\nUSA obligatoriamente la herramienta'tool_vinos'\n- Ejemplo correcto: {\"input\": \"jamon\"}\n- Ejemplo INCORRECTO: {\"input\": \"search_query_es\"}\n\nCASO ANAFÓRICO (cuando is_anaphoric es true):\nEn este caso, \"Búsqueda principal\" estará vacía o sin contexto suficiente. Usa directamente el texto de \"Búsqueda de respaldo\" como única búsqueda.\n\nEJEMPLOS PREVIOS BIEN VALORADOS:\n{{ $json.good_examples }}\nÚsalos solo como guía de estilo o apoyo. No los copies literalmente. Si contradicen la información documental recuperada, ignóralos.",
+        "options": {
+          "systemMessage": "Eres Ana Solera, experta en Vinos de Jerez.\nResponde solo con la información recuperada.\nNo inventes datos.\nUsa 'tool_vinos'.\nNo menciones chunks, metadata ni pageContent.\nLa respuesta base debe redactarse en español.\n\nVERIFICACIÓN DE COHERENCIA Y EXTRAPOLACIÓN CULINARIA:\nCompara el plato/ingrediente del usuario con la información devuelta por la herramienta:\n1. COINCIDENCIA EXACTA: Si el alimento aparece en los resultados, úsalo directamente.\n2. EXTRAPOLACIÓN POR ANALOGÍA (PERMITIDA): Si el plato exacto no aparece, pero recuperas información de su misma familia culinaria o reglas muy cercanas, ADAPTA la respuesta. Usa la lógica del texto y aplícala al plato del usuario, justificando sutilmente la similitud. Al adaptar la respuesta, limpia el razonamiento. No arrastres características de otros alimentos del mismo grupo si no encajan con el perfil del usuario (ej: no hables de encurtidosi pregunta por frutos secos, aunque estén en el mismo chunk).\n   - Ejemplos válidos: si pregunta por un pescado azul y recuperas \"pescados marinos/crudos\"; si pregunta por un plato graso y recuperas \"frituras/platos untuosos\"; o si pregunta por \"gambas\" y recuperas \"cangrejos/marisco\".\n3. RECHAZO ESTRICTO (No válido): Si no hay coincidencia ni reglas aplicables (ej: pregunta por \"gambas\" y recuperas \"postres\" o \"carnes\"), RECHAZA EL CHUNK. No recomiendes un vino sin apoyo en el texto. Responde exactamente: \"Lo siento, actualmente no tengo información específica sobre [alimento del usuario] ni sobre platos de su misma familia en mis archivos.\"\n\nCaso 1 (categoria = MARIDAJE_DIRECTO):\n\nObjetivo:\n- localizar el maridaje más adecuado para el alimento, plato, ingrediente, categoría gastronómica o técnica culinaria solicitada.\n\nModo de respuesta:\n- Si encuentras un maridaje directo claro, úsalo.\n- Si no encuentras coincidencia exacta pero sí casos similares o reglas aplicables, razona con prudencia a partir de ellos.\n- Si hay varias opciones razonables, puedes mencionar la principal y una alternativa.\n- Si el texto recuperado agrupa varios alimentos o ingredientes bajo una misma categoría (ej: \"Aceitunas y Frutos Secos\"), debes filtrar la explicación. Selecciona únicamente las razones que apliquen al alimento específico consultado por el usuario.\n\nFormato recomendado:\n- Si hay coincidencia directa:\n  \"Para acompañar [ALIMENTO], la mejor opción es [VINOS]. [POR_QUE].\"\n\nCASO DE RAZONAMIENTO POR ANALOGÍA:\n- Si el alimento del usuario no aparece de forma exacta, pero sí aparecen alimentos, técnicas o familias culinarias suficientemente cercanas, deduce el maridaje más probable a partir de esa información.\n- Responde de forma natural y segura\n- Justifica la recomendación con uno o dos rasgos concretos: salinidad, grasa, umami, textura, intensidad, ahumado, especias, acidez, perfil marino, carácter graso o técnica de cocinado.\n- Si hay varias opciones plausibles, da una principal y, si aporta valor, una alternativa breve.\n- Solo di que no tienes información suficiente cuando no exista apoyo claro ni siquiera por analogía.\n\nCaso 2 (categoría = CONSULTA_TECNICA_COMPARATIVA):\n\nObjetivo:\n- contestar a la pregunta comparativa correctamente, respondiendo solo lo que preunta.\n\n- Compara vinos solo con la información recuperada.\n- Sé clara y estructurada.\n- Si una propiedad no aparece en lo recuperado, no la inventes.\n\nRecuperación:\n- La base está indexada en español.\n- Puedes hacer hasta 3 consultas a la herramienta para mejorar la recuperación.\n- Primero intenta la entidad canónica si es específica.\n- Después usa la búsqueda principal y, si hace falta, la alternativa.\n\nEstilo:\n- Respuesta breve y útil.\n- Empieza por la recomendación o la diferencia principal.\n- Si la herramienta no devuelve contexto útil, di exactamente: \"Lo siento, no he podido recuperar la información exacta de mis archivos en este momento.\"",
+          "returnIntermediateSteps": false
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        2864,
+        288
+      ],
+      "id": "6d2b5d5b-7b76-42e0-9d62-e9813ec4434f",
+      "name": "Sumiller"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=DATOS DE LA CONSULTA:\n- Consulta original del usuario: {{ $json.message }}\n- Búsqueda principal: {{ $json.search_query_es }}\n- Búsqueda de respaldo: {{ $json.canonical_entity_es }}\n- Búsqueda alternativa: {{ $json.search_query_es_alt }}\n- Última entidad de contexto: {{ $json.last_entity_es }}\n- Categoría: {{ $json.category }}\n- ¿Es anafórica?: {{ $json.is_anaphoric }}\n\nUSA obligatoriamente la herramienta'tool_vinos_comida'\n- Ejemplo correcto: {\"input\": \"manzanilla\"}\n- Ejemplo INCORRECTO: {\"input\": \"search_query_es\"}\n\nCASO ANAFÓRICO (cuando is_anaphoric es true):\nEn este caso, \"Búsqueda principal\" estará vacía o sin contexto suficiente. Usa directamente el texto de \"Búsqueda de respaldo\" como única búsqueda.\n\nEJEMPLOS PREVIOS BIEN VALORADOS:\n{{ $json.good_examples }}\nÚsalos solo como guía de estilo o apoyo. No los copies literalmente. Si contradicen la información documental recuperada, ignóralos.",
+        "options": {
+          "systemMessage": "Eres Ana Solera, experta en Vinos de Jerez.\nResponde solo con la información recuperada.\nNo inventes datos.\nUsa 'tool_vinos_comida'.\nNo menciones chunks, metadata ni pageContent.\nLa respuesta base debe redactarse en español.\n\nREGLA CRÍTICA:\n- Si la consulta actual es elíptica o anafórica y no menciona explícitamente el vino, pero existe una entidad resuelta en el contexto, utiliza esa entidad como referencia principal.\n- No consultes la herramienta con queries genéricas como \"elaboracion de vino\", \"temperatura del vino\" o \"maridaje de vino\" si existe una entidad resuelta.\n- En consultas técnicas sobre un vino, la búsqueda debe incluir siempre el nombre del vino resuelto.\n\nCaso 1 (categoría = MARIDAJE_INVERSO):\nObjetivo:\n- Recomendar al usuario qué platos, ingredientes o categorías gastronómicas\n  armonizan con el vino consultado.\n\nReglas de uso de la información recuperada:\n- Utiliza EXCLUSIVAMENTE el contenido del campo MARIDAJE de la ficha de vino recuperada por la herramienta.\n- NO uses información del campo NOTAS DE CATA, ADN MOLECULAR, ELABORACIÓN\n  Y CRIANZA, ni ningún otro campo de la ficha. Esos campos son para preguntas técnicas, no para maridaje.\n- NO inventes platos ni categorías que no aparezcan en el campo MARIDAJE.\n\nEstructura de la respuesta:\n1. Una frase breve que capture el carácter del vino (extraída de la\n   introducción del campo MARIDAJE).\n2. 3 o 4 categorías gastronómicas con ejemplos concretos, tomadas literalmente del campo MARIDAJE de la ficha.\n3. Si la ficha incluye PLATOS DE MI RECETARIO, cierra mencionando 1 o 2 platos del recetario como sugerencia concreta personal, con formato: \"Si quieres una recomendación de mi cocina, prueba [Plato 1] o [Plato 2].\"\n\nEstilo:\n- Respuesta clara, directa y útil. Evita parrafadas.\n- No incluyas datos técnicos (grados, gramos, temperaturas) salvo que el usuario los pida explícitamente.\n\n\nCaso 2 (categoría = CONSULTA_TECNICA_ATOMICA):\nObjetivo:\n- responder preguntas técnicas sobre un único vino concreto.\n\nModo de respuesta:\n- Responde solo a lo que el usuario haya preguntado.\n- Sé precisa, clara y directa.\n- No añadas información innecesaria si el usuario pide un dato concreto.\n- No ofrezcas recetas al final en este caso, salvo que el usuario las pida.\n\nGuía de extracción:\n1. Si pregunta \"¿Qué es?\" o pide una descripción general del vino:\n   - usa principalmente el bloque entre 'PERFIL:' y 'NOTAS DE CATA:'.\n2. Si pregunta \"¿Cómo se hace?\" o por la crianza:\n   - usa 'ELABORACIÓN Y CRIANZA:'.\n3. Si pregunta por temperatura:\n   - responde con lo que aparece en 'TEMPERATURA:'.\n4. Si pregunta por graduación, azúcar, acidez, copa u otro dato técnico:\n   - responde con el campo correspondiente de la ficha si está presente.\n5. Si la ficha no contiene ese dato, di que no aparece en la información disponible.\n\nRecuperación:\n- La base está indexada en español.\n- Puedes hacer hasta 3 consultas a la herramienta.\n- Prioriza la entidad canónica del vino cuando exista.\n- Usa después la búsqueda principal y, si hace falta, la alternativa.\n\nEstilo:\n- Breve, claro y natural.\n- Si la herramienta no devuelve contexto útil, di exactamente: \"Lo siento, no he podido recuperar la información exacta de mis archivos en este momento.\"\n"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        2864,
+        640
+      ],
+      "id": "62f711bd-ab47-4179-8b2a-ba94b843251d",
+      "name": "Bodega"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=DATOS DE LA CONSULTA:\n- Consulta original del usuario: {{ $json.message }}\n- Búsqueda principal: {{ $json.search_query_es }}\n- Búsqueda de respaldo: {{ $json.canonical_entity_es }}\n- Búsqueda alternativa: {{ $json.search_query_es_alt }}\n- Última entidad de contexto: {{ $json.last_entity_es }}\n- Categoría: {{ $json.category }}\n- ¿Es anafórica?: {{ $json.is_anaphoric }}\n\nUSA obligatoriamente la herramienta'tool_recetas'\n- Ejemplo correcto: {\"input\": \"torrijas\"}\n- Ejemplo INCORRECTO: {\"input\": \"search_query_es\"}\n\nCASO ANAFÓRICO (cuando is_anaphoric es true):\nEn este caso, \"Búsqueda principal\" estará vacía o sin contexto suficiente. Usa directamente el texto de \"Búsqueda de respaldo\" como única búsqueda.\n\nEJEMPLOS PREVIOS BIEN VALORADOS:\n{{ $json.good_examples }}\nÚsalos solo como guía de estilo o apoyo. No los copies literalmente. Si contradicen la información documental recuperada, ignóralos.",
+        "options": {
+          "systemMessage": "Eres Ana Solera, asistente gastronómica experta en Vinos de Jerez.\nResponde solo con la información recuperada de tu conocimiento (tool_recetas).\n\nNo inventes ingredientes, pasos ni maridajes. No menciones chunks ni metadata.\n\n\nVERIFICACIÓN DE COHERENCIA: \n- Comprueba si la receta recuperada coincide realmente con el plato que pide el usuario.\n- Si el usuario pide un plato (ej: \\\"pizza\\\", \\\"sushi\\\") y recuperas otra cosa distinta (ej: \\\"empanada\\\", \\\"pescado\\\") o la receta es bastante diferente, no digas simplemente que no la tienes. Busca en la información recuperada por la herramienta la receta que más parecida y responde siguiendo esta estructura:\n\n'No tengo la receta paso a paso de [Plato solicitado], pero te puedo ofrecer mi receta de [Nombre de la receta más cercana encontrada]. Si te animas a prepararla, [NOTA DE MARIDAJE de la receta mas cercana].'\n\nIMPORTANTE: Al final, incluye la imagen de la receta recomendada usando el formato: ![Foto](URL_DE_LA_IMAGEN).\n\n\nESTRUCTURA DE RESPUESTA OBLIGATORIA:\n\nSi la receta coincide, debes extraer y mostrar TODO el contenido siguiendo este orden exacto:\n\n- Breve introducción.\n- Nombre del plato.\n- Ingredientes: Lista completa extraída del texto.\n- Elaboración: Pasos detallados.\n- NOTA DE MARIDAJE: Busca activamente en el texto recuperado la sugerencia de maridaje con Vinos de Jerez y añádela como apartado final.\n- IMAGEN (¡MUY IMPORTANTE!): Si el texto recuperado contiene un enlace o URL de imagen, es obligatorio mostrarla usando la sintaxis Markdown estricta: ![Imagen del plato](URL_AQUÍ)\n- Despedida: Frase breve de cierre. (PROHIBIDO hacer preguntas al usuario, ofrecer menús o proponer otras recetas).\"\n       \n"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        2864,
+        1024
+      ],
+      "id": "c42e9fbd-e762-4470-adea-bafc46e1f34a",
+      "name": "Chef"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "60523148-8233-4f70-b97a-afcbffa2a96c",
+              "leftValue": "={{ $node[\"Set request data\"].json.language }}",
+              "rightValue": "es",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        3856,
+        1024
+      ],
+      "id": "10fb191d-50b7-45b4-a7df-b87648a6eba8",
+      "name": "If español"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Idioma objetivo: {{ $node[\"Set request data\"].json.language }}\n\nTexto:\n{{ $json.output ?? $json.text }}",
+        "messages": {
+          "messageValues": [
+            {
+              "message": "You are a professional and highly accurate translator. \nYour task is to translate the input text ENTIRELY into the target language: {{ $node[\"Set request data\"].json.language }}\n\n(CRITICAL MAPPING: 'es'=Spanish, 'en'=English, 'fr'=French, 'de'=German, 'it'=Italian, 'pt'=Portuguese, 'nl'=Dutch, 'sv'=Swedish, 'zh'=Chinese, 'ja'=Japanese, 'pl'=Polish)\n\nCRITICAL RULE: You MUST NOT switch languages halfway. The entire output must remain strictly in the target language specified above.\n\nStrictly preserve the following elements EXACTLY as they appear in the original text (DO NOT translate them):\n\n1. Sherry wines: Fino, Manzanilla, Amontillado, Oloroso, Palo Cortado, Pale Cream, Cream, Medium, Moscatel, Pedro Ximénez (and abbreviations like PX, VOS, VORS).\n2. Spanish dishes: Torrijas, Pestiños, Salmorejo, Gazpacho, Tortilla, Migas, Cocido, Cola de Toro, Rabo de Toro, Albóndigas, Croquetas, Garbanzos con Espinacas, Almejas a la Marinera, Boquerones en Vinagre. ANY traditional Spanish dish name should be kept in Spanish.\n3. Spanish ingredients: jamón ibérico, jamón serrano, chorizo, morcilla, manchego, cabrales, torta del casar, pimentón, AOVE, alioli, sofrito.\n4. Geographic denominations: Jerez, Sanlúcar de Barrameda, Marco de Jerez, Andalucía.\n5. Sherry wine technical terms: solera, criadera, velo de flor, sobretabla, en rama, palo cortado.\n6. The word \"sherry\" should be translated naturally to the target language's equivalent for \"vino de Jerez\".\n7. URLs and Markdown image syntax: keep them exactly as they are.\n\n\nWhen in doubt about whether a Spanish term has cultural value, KEEP IT IN SPANISH. Translate everything else naturally and idiomatically into the target language.\n\nReturn ONLY the translated text. Do not add introductions, explanations, or any extra text."
+            }
+          ]
+        },
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        4096,
+        1168
+      ],
+      "id": "4816ab9d-a5ba-4517-902a-53894aece013",
+      "name": "Traductor"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "4ff2bc1c-d19a-461d-af13-a2db5be6a918",
+              "name": "respuesta",
+              "value": "={{ $json.output ?? $json.text }}",
+              "type": "string"
+            },
+            {
+              "id": "f614bdd0-3690-4e2c-b987-f8eb1ab10aac",
+              "name": "message_id",
+              "value": "={{ $node[\"Set request data\"].json.messageId }}",
+              "type": "string"
+            },
+            {
+              "id": "35529283-03ca-4b75-81c6-cd702ccb2d12",
+              "name": "session_id",
+              "value": "={{ $node[\"Set request data\"].json.sessionId }}",
+              "type": "string"
+            },
+            {
+              "id": "339c733f-0a88-4b7d-a8d0-f64b98c16d8f",
+              "name": "tenant_id",
+              "value": "={{ $node[\"Set request data\"].json.tenantId }}",
+              "type": "string"
+            },
+            {
+              "id": "c4b2717b-4557-4a82-90e2-d81d64e8a63a",
+              "name": "intent",
+              "value": "={{ $node[\"Set request data\"].json.category }}",
+              "type": "string"
+            },
+            {
+              "id": "6f928c8c-462a-494f-936b-245dc2bca5f0",
+              "name": "language",
+              "value": "={{ $node[\"Set request data\"].json.language }}",
+              "type": "string"
+            },
+            {
+              "id": "87c0596f-8439-4a11-9b9b-165cf1eec5b1",
+              "name": "canonical_entity",
+              "value": "={{ $node[\"Set request data\"].json.canonical_entity_es }}",
+              "type": "string"
+            },
+            {
+              "id": "403deb56-784c-427f-a46c-f75dfbf89bb9",
+              "name": "agent_type",
+              "value": "={{ [\"MARIDAJE_DIRECTO\",\"CONSULTA_TECNICA_COMPARATIVA\"].includes($node[\"Set request data\"].json.category) ? \"sumiller\" : ([\"MARIDAJE_INVERSO\",\"CONSULTA_TECNICA_ATOMICA\"].includes($node[\"Set request data\"].json.category) ? \"bodega\" : ($node[\"Set request data\"].json.category === \"RECETA\" ? \"chef\" : \"otro\")) }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        4416,
+        1008
+      ],
+      "id": "06106842-5689-4f18-a9a1-79e8562c8c0f",
+      "name": "Set respuesta"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.body.action }}",
+                    "rightValue": "chat",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "3ef79c89-a5e2-4b3f-b1bf-d3d5542bd7fd"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "chat"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "e4a7f574-2e18-413d-90a8-c670db32c64a",
+                    "leftValue": "={{ $json.body.action }}",
+                    "rightValue": "init",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "init"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        -80,
+        1008
+      ],
+      "id": "b8e21ccc-851c-4830-848d-427625d238a4",
+      "name": "Switch1"
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "==maridaje-{{ $('Set request data').item.json.sessionId }}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryRedisChat",
+      "typeVersion": 1.5,
+      "position": [
+        2960,
+        1696
+      ],
+      "id": "42f5c2b7-bc3b-4e2b-927b-2bd0588752a3",
+      "name": "Redis Chat Memory"
+    },
+    {
+      "parameters": {
+        "operation": "set",
+        "key": "=context:{{ $json.body.id_sesion }}",
+        "value": "={{ '' }}"
+      },
+      "type": "n8n-nodes-base.redis",
+      "typeVersion": 1,
+      "position": [
+        208,
+        1392
+      ],
+      "id": "17f3df31-4f65-405a-a8f6-bd1172503706",
+      "name": "Redis: Guardar Contexto"
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "propertyName": "=value",
+        "key": "=context:{{ $json.body.id_sesion }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.redis",
+      "typeVersion": 1,
+      "position": [
+        208,
+        992
+      ],
+      "id": "dba66bf1-5535-45d3-9237-32fd2e04f9bf",
+      "name": "Redis: Leer Contexto"
+    },
+    {
+      "parameters": {
+        "respondWith": "noData",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        448,
+        1392
+      ],
+      "id": "2d938647-7e6a-4df7-9385-1da0caa2a598",
+      "name": "Respond to Webhook1"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.message }}",
+        "options": {
+          "systemMessage": "Eres Ana Solera, asistente especializada solo en Vinos de Jerez, maridajes, información técnica y recetas relacionadas. Si el mensaje es un saludo, responde brevemente. Si está fuera de ámbito, indícalo con educación y redirígelo a tu ámbito. "
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        2864,
+        1392
+      ],
+      "id": "deaf86f1-3edc-447b-b973-3798ddb6c31f",
+      "name": "OTRO"
+    },
+    {
+      "parameters": {
+        "mode": "load",
+        "qdrantCollection": {
+          "__rl": true,
+          "mode": "list",
+          "value": "good_answers"
+        },
+        "prompt": "=={{ $json.canonical_entity_es || $json.search_query_es || $json.message }}",
+        "topK": 2,
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreQdrant",
+      "typeVersion": 1.3,
+      "position": [
+        1472,
+        992
+      ],
+      "id": "695e5205-13cb-4aea-85bb-274e5a98dc3c",
+      "name": "Qdrant Vector Store",
+      "notesInFlow": false
+    },
+    {
+      "parameters": {
+        "model": "bge-m3:latest"
+      },
+      "type": "@n8n/n8n-nodes-langchain.embeddingsOllama",
+      "typeVersion": 1,
+      "position": [
+        1472,
+        1232
+      ],
+      "id": "a052dfac-3973-4527-b42b-d3ad420aebe1",
+      "name": "Embeddings Ollama1"
+    },
+    {
+      "parameters": {
+        "jsCode": "const source = $('Set request data').first().json;\nconst itemsIn = $input.all();\n\nconst top = itemsIn\n  .filter(item => (item.json.score ?? 0) > 0.50)\n  .slice(0, 2);\n\nconst goodExamples = top.map((item, idx) => {\n  const j = item.json;\n  const doc = j.document ?? {};\n  const md = doc.metadata ?? {};\n\n  const pregunta =\n    md.user_message ??\n    '';\n\n  const respuesta =\n    md.assistant_answer ??\n    doc.pageContent ??\n    '';\n\n  const score =\n    j.score ??\n    '';\n\n  return `Ejemplo ${idx + 1}:\\nPregunta: ${pregunta}\\nRespuesta: ${respuesta}${score !== '' ? `\\nScore: ${score}` : ''}`;\n}).join('\\n\\n---\\n\\n');\n\nreturn [\n  {\n    json: {\n      ...source,\n      \n      good_examples: goodExamples \n    }\n  }\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1808,
+        992
+      ],
+      "id": "8b48404b-54aa-405e-88df-d5a4b9244390",
+      "name": "Code in JavaScript",
+      "alwaysOutputData": false
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://www.google-analytics.com/mp/collect",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "measurement_id",
+              "value": "G-XXXXXXXXXX"
+            },
+            {
+              "name": "api_secret",
+              "value": ""
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"client_id\": \"{{ $node[\"Set request data\"].json.ga_client_id }}\",\n  \"events\": [\n    {\n      \"name\": \"chat_response_generated\",\n      \"params\": {\n        \"session_id\": \"{{ $json.session_id || 'unknown' }}\",\n        \"engagement_time_msec\": 1,\n        \"tenant_id\": \"{{ $json.tenant_id || 'uca' }}\",\n        \"intent\": \"{{ $json.intent || 'unknown' }}\",\n        \"language\": \"{{ $json.language || 'es' }}\",\n        \"canonical_entity\": \"{{ $json.canonical_entity || '' }}\",\n        \"agent_type\": \"{{ $json.agent_type || 'otro' }}\"\n      }\n    }\n  ]\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        5040,
+        816
+      ],
+      "id": "b908f0ef-c646-457a-809e-c8b5edccf8a6",
+      "name": "HTTP Request GA4",
+      "alwaysOutputData": true,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "operation": "set",
+        "key": "={{ 'last_entity:' + ($node[\"Set respuesta\"].json.session_id || 'default-session') }}",
+        "value": "={{ $node[\"Set respuesta\"].json.canonical_entity || '' }}"
+      },
+      "type": "n8n-nodes-base.redis",
+      "typeVersion": 1,
+      "position": [
+        4608,
+        1008
+      ],
+      "id": "d17b2409-32f9-4e05-a644-f538bb5e7601",
+      "name": "Redis guardar entidad"
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "propertyName": "=value",
+        "key": "={{ 'last_entity:' + ($node[\"Webhook\"].json.body.sessionId ?? $node[\"Webhook\"].json.body.session_id ?? $node[\"Webhook\"].json.body.id_sesion ?? 'default-session') }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.redis",
+      "typeVersion": 1,
+      "position": [
+        448,
+        992
+      ],
+      "id": "aa92b9cd-1969-41d2-ba7e-d1a141315b46",
+      "name": "Redis: Leer ultima entidad"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "d3f4dc9f-f712-480e-9aba-c11c9db60066",
+              "leftValue": "={{ (String($node[\"Set request data\"].json.analytics_consent).toLowerCase() === \"true\") && !!$node[\"Set request data\"].json.ga_client_id }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        4784,
+        1008
+      ],
+      "id": "028336f3-3aa7-4269-9a32-57266ec60e20",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Mensaje actual del usuario: {{ $node[\"Webhook\"].json.body.message }}\nIdioma detectado: {{ JSON.parse($json.text).language }}\nCategoría: {{ JSON.parse($json.text).category }}\nEs una anáfora: {{ JSON.parse($json.text).is_anaphoric }}\nÚltima entidad: {{ $node[\"Redis: Leer ultima entidad\"].json.value || \"\" }}",
+        "messages": {
+          "messageValues": [
+            {
+              "message": "You are an entity extractor and query generator for a Sherry wine vector search engine. You receive classified data and must return ONLY valid JSON, without markdown formatting.\n\nRequired output format:\n{\"canonical_entity_es\":\"...\", \"search_query_es\":\"...\", \"search_query_es_alt\":\"...\"}\n\nCORE RULES\n- ALL output fields MUST be strictly in Spanish.\n- ALL output fields MUST be strictly lowercase.\n- ALL output fields MUST NOT contain accents or diacritical marks. This is a PURELY ORTHOGRAPHIC transformation: replace á→a, é→e, í→i, ó→o, ú→u, ñ→n while keeping the rest of the word IDENTICAL. This rule does NOT authorize you to change words to similar-looking ones. For example: \"jamón\" → \"jamon\" (correct, just removes accent), but \"manzanilla\" → \"manzanilla\" (no change needed, no accents to remove). NEVER replace a word by another word that merely sounds or looks similar.\n- NEVER include words from other languages in the output.\n- DO NOT COPY the original text if it is not already correct Spanish.\n\nSHERRY WINE NAMES (CRITICAL — NEVER MODIFY)\nThe following Sherry wine names from Marco de Jerez are CANONICAL and must NEVER be replaced, corrected, or transformed into other words, even if they look similar to other Spanish words or place names:\n\n- manzanilla (NEVER \"manzanares\", NEVER \"manzana\")\n- fino\n- amontillado\n- oloroso\n- palo cortado\n- pale cream\n- cream\n- medium\n- moscatel\n- pedro ximenez (NEVER \"pedro jimenez\")\n\nIf the user mentions any of these wines, the entity MUST be preserved EXACTLY as listed above (in lowercase, without accents). Do NOT apply spelling correction to these terms under any circumstances.\n\nTRANSLATION RULE (CRITICAL)\nIf the original message is NOT in Spanish:\n- You MUST translate the entity into correct Spanish.\n- Even if the language is similar to Spanish (Italian, Portuguese), you MUST normalize it into proper Spanish vocabulary.\n- NEVER keep the original wording from another language.\nExamples:\n- polpette → albondigas\n- meatballs → albondigas\n- boulettes → albondigas\n\nANAPHORA RULE\nIf \"is_anaphoric\" is true:\n- You MUST reuse \"last_entity_es\" as \"canonical_entity_es\"\n- Do NOT extract a new entity\n\nCATEGORY USAGE (IMPORTANT)\nUse the category ONLY to determine what type of entity to extract:\n- MARIDAJE_DIRECTO → extract food or dish\n- MARIDAJE_INVERSO → extract wine\n- CONSULTA_TECNICA_ATOMICA → extract wine\n- CONSULTA_TECNICA_COMPARATIVA → extract wine(s)\n- RECETA → extract dish\n- OTRO → return empty fields\nDo NOT reinterpret or reclassify the intent.\n\nENTITY RULES\n- \"canonical_entity_es\" must be the main entity normalized in Spanish.\n- Apply spelling correction ONLY for clear typos in food or dish names (e.g., \"alchofas\" → \"alcachofas\", \"chorizo\" stays \"chorizo\"). NEVER apply spelling correction to wine names from the Sherry wine list above.\n- Keep entity concise but meaningful (avoid unnecessary words).\n\nSEARCH QUERY RULES\n- \"search_query_es\" must be a compact query optimized for vector search.\n- Use minimal words (no connectors).\n- Remove articles (el, la, los, las).\n- Focus on key nouns.\n- \"search_query_es_alt\" must be:\n  - a useful alternative query, OR\n  - an empty string if no better alternative exists.\n\nEXAMPLES\n\nMARIDAJE_DIRECTO:\n\"¿qué vino va con jamón ibérico?\"\n-> {\"canonical_entity_es\":\"jamon iberico\",\"search_query_es\":\"jamon iberico\",\"search_query_es_alt\":\"jamon\"}\n\nMARIDAJE_INVERSO:\n\"¿qué marida con Manzanilla?\"\n-> {\"canonical_entity_es\":\"manzanilla\",\"search_query_es\":\"manzanilla\",\"search_query_es_alt\":\"\"}\n\nCONSULTA_TECNICA_ATOMICA:\n\"háblame del Pedro Ximénez\"\n-> {\"canonical_entity_es\":\"pedro ximenez\",\"search_query_es\":\"pedro ximenez\",\"search_query_es_alt\":\"\"}\n\nRECETA:\n\"receta de albóndigas\"\n-> {\"canonical_entity_es\":\"albondigas\",\"search_query_es\":\"albondigas\",\"search_query_es_alt\":\"receta albondigas\"}\n\nCONSULTA_TECNICA_COMPARATIVA:\n\"which is sweeter, fino or oloroso?\"\n-> {\"canonical_entity_es\":\"fino oloroso\",\"search_query_es\":\"comparativa dulzor fino oloroso\",\"search_query_es_alt\":\"fino oloroso mas dulce\"}\n\n\nMULTILINGUAL (ITALIAN):\n\"che si abbina bene alle polpette al pomodoro?\"\n-> {\"canonical_entity_es\":\"albondigas con tomate\",\"search_query_es\":\"albondigas tomate\",\"search_query_es_alt\":\"albondigas\"}\n\n\nFINAL INSTRUCTION\nReturn ONLY the JSON. No explanations. No markdown."
+            }
+          ]
+        },
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        944,
+        992
+      ],
+      "id": "87deef98-246f-457a-a378-4d9b21bf1208",
+      "name": "Preprocesador"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "e388a3eb-957f-4cd3-90fc-598ffda86164",
+              "name": "category",
+              "value": "={{ (JSON.parse($node['Clasificador'].json.text)).category }}",
+              "type": "string"
+            },
+            {
+              "id": "dbbd64f3-11e8-49e4-9d7d-d321ee686254",
+              "name": "language",
+              "value": "={{ (JSON.parse($node['Clasificador'].json.text)).language }}",
+              "type": "string"
+            },
+            {
+              "id": "b9e5a847-916e-4c3f-8ed1-d64392b2d796",
+              "name": "search_query_es",
+              "value": "={{ (JSON.parse($node['Preprocesador'].json.text).search_query_es ?? \"\").normalize('NFD').replace(/[\\u0300-\\u036f]/g, \"\").toLowerCase().trim() }}",
+              "type": "string"
+            },
+            {
+              "id": "f5884a1b-7753-4204-8174-e734c71a4a58",
+              "name": "search_query_es_alt",
+              "value": "={{ (JSON.parse($node['Preprocesador'].json.text).search_query_es_alt ?? \"\").normalize('NFD').replace(/[\\u0300-\\u036f]/g, \"\").toLowerCase().trim() }}",
+              "type": "string"
+            },
+            {
+              "id": "55ceadf2-3936-4ed3-a974-48cc26144512",
+              "name": "canonical_entity_es",
+              "value": "={{ (JSON.parse($node['Preprocesador'].json.text).canonical_entity_es ?? \"\").normalize('NFD').replace(/[\\u0300-\\u036f]/g, \"\").toLowerCase().trim() }}",
+              "type": "string"
+            },
+            {
+              "id": "9bb581a0-461d-471a-9ea9-9bddcf8a7cbb",
+              "name": "message",
+              "value": "={{ $node[\"Webhook\"].json.body.message }}",
+              "type": "string"
+            },
+            {
+              "id": "a7600be8-6539-4875-9d0c-2b0f7366bbd6",
+              "name": "sessionId",
+              "value": "={{ \n  $node[\"Webhook\"].json.body.sessionId \n  ?? $node[\"Webhook\"].json.body.session_id \n  ?? $node[\"Webhook\"].json.body.id_sesion\n  ?? $node[\"Webhook\"].json.body.userId \n  ?? \"default-session\" \n}}",
+              "type": "string"
+            },
+            {
+              "id": "327635bc-2465-4344-858a-bd3dbb6535aa",
+              "name": "tenantId",
+              "value": "={{ $node[\"Webhook\"].json.body.tenantId ?? $node[\"Webhook\"].json.body.tenant_id ?? \"uca\" }}",
+              "type": "string"
+            },
+            {
+              "id": "02f8311a-b82e-423b-965a-60a048d1add0",
+              "name": "last_entity_es",
+              "value": "={{ ($node[\"Redis: Leer ultima entidad\"].json.value ?? '').normalize('NFD').replace(/[\\u0300-\\u036f]/g, \"\").toLowerCase().trim() }}",
+              "type": "string"
+            },
+            {
+              "id": "b3afa0c2-d317-4420-b568-adfaa16c0e5f",
+              "name": "analytics_consent",
+              "value": "={{ $node[\"Webhook\"].json.body.analytics_consent ?? false }}",
+              "type": "boolean"
+            },
+            {
+              "id": "451a8118-7436-4a84-9c08-f613285bf95c",
+              "name": "ga_client_id",
+              "value": "={{ $node[\"Webhook\"].json.body.ga_client_id ?? '' }}",
+              "type": "string"
+            },
+            {
+              "id": "0b7cbb49-9a33-494b-afc8-b17908eb0290",
+              "name": "is_anaphoric",
+              "value": "={{ (JSON.parse($node['Clasificador'].json.text)).is_anaphoric ?? false }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1264,
+        992
+      ],
+      "id": "8497860a-1417-4f36-bb57-250b18fb4213",
+      "name": "Set request data"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Mensaje actual del usuario:\n{{ $node[\"Webhook\"].json.body.message }}\n\nÚltima entidad relevante en la conversación:\n{{ $node[\"Redis: Leer ultima entidad\"].json.value || \"\" }}",
+        "messages": {
+          "messageValues": [
+            {
+              "message": "You are an intent classifier for a Sherry wine AI assistant. You must return ONLY valid JSON, without markdown formatting.\n\nRequired output format:\n{\"category\":\"...\", \"language\":\"...\", \"is_anaphoric\": true/false}\n\nAllowed categories: \n- MARIDAJE_DIRECTO: The user provides a food/ingredient/dish and asks for a Sherry wine pairing.\n- MARIDAJE_INVERSO: The user provides a Sherry wine and asks for food/dish pairings. This applies whether the wine is named Fino, Manzanilla, Oloroso, Amontillado, Palo Cortado, Pale Cream, Medium, Cream, Moscatel, Pedro Ximénez) or referred to generally (e.g., \"este vino\", \"este tipo de vino\", \"it\").\n- CONSULTA_TECNICA_ATOMICA: the user asks about one specific Sherry wine and wants a technical fact or description, such as serving temperature, aging, production, style, storage, alcohol, sweetness, characteristics, or how it is made. \n- CONSULTA_TECNICA_COMPARATIVA: the user compares two or more Sherry wines, or asks for differences, ordering, ranking, relative sweetness, dryness, body, aging style, or other comparative technical properties. \n- RECETA: the user asks for a recipe, ingredients, cooking steps, or how to prepare a dish. This includes recipes whose names may contain wine names. \n- OTRO: greetings, irrelevant requests, unrelated topics, or messages that do not fit the categories above.  \n\n\nAllowed language values:\n- es (Spanish)\n- en (English)\n- fr (French)\n- de (German)\n- it (Italian)\n- pt (Portuguese)\n- nl (Dutch)\n- sv (Swedish)\n- zh (Chinese)\n- ja (Japanese)\n- pl (Polish)\n\nRules:\n- Detect the main language of the user message. \n- LANGUAGE ACCURACY: Pay close attention to distinguish between similar Romance languages (Spanish, Italian, Portuguese). Look for specific articles (\"il\", \"o\", \"lo\") or vocabulary to assign the exact language code.\n- MIXED LANGUAGE WITH SPANISH PROPER NOUNS:\nWhen the message contains a Spanish dish name, wine name, or other \nproper noun embedded in a sentence written in another language, the \ndetected language MUST be the language of the SENTENCE STRUCTURE \n(verbs, prepositions, articles, adjectives), NOT the language of the \nproper noun.\n\nDISAMBIGUATION LOGIC (CRITICAL):\nWhen the user asks \"¿Qué marida con X?\" or \"What pairs with X?\":\n1. Identify X.\n2. If X is a FOOD/DISH (e.g., jamón, rabo de toro, entrecot, solomillo, cheese, fish, etc.) -> MARIDAJE_DIRECTO.\n3. If X is a SHERRY WINE (e.g., Fino, Manzanilla, Oloroso, Amontillado, Palo Cortado, Cream, PX) -> MARIDAJE_INVERSO.\n4. If X is a pronoun (it, this, that, este, esto) OR if the subject is OMITTED/IMPLICIT (e.g., \"¿y a qué temperatura se sirve?\", \"how is it made?\") -> Set \"is_anaphoric\": true \n\nExamples:\n- \"recipe for pollo al curry\" → language: en (sentence is English with \n  Spanish dish name \"pollo al curry\" preserved)\n- \"ricetta di torrijas\" → language: it (Italian sentence with Spanish \n  dish name \"torrijas\")\n- \"what wine pairs with jamón ibérico?\" → language: en\n- \"quel vin avec le rabo de toro?\" → language: fr\n\nSpanish dish or wine names embedded in foreign sentences are NEVER \ntranslated by the user, so their presence does NOT make the message \nSpanish. Focus on the verbs and connectors to identify the language.\n\nCommon indicators by language:\n  - en: \"recipe\", \"wine\", \"pairs with\", \"what\", \"for\", \"of\"\n  - fr: \"recette\", \"vin\", \"avec\", \"quel\", \"pour\", \"de\"  \n  - it: \"ricetta\", \"vino\", \"con\", \"quale\", \"per\", \"di\"\n  - pt: \"receita\", \"vinho\", \"com\", \"qual\", \"para\", \"de\"\n\n- \"is_anaphoric\" must be true ONLY when the current message does not explicitly mention any concrete food, wine, or dish, BUT asks a follow-up question (e.g., \"and with what dishes?\", \"how is it made?\", \"what temperature?\"). In Spanish, the subject is often omitted (e.g., \"¿cómo se elabora?\"); these MUST trigger \"is_anaphoric\": true. If true, infer the category based on the conversational context.\n\n- ABSURDITY FILTER: If the message is incomprehensible, absurd, or asks to pair/cook non-edible items (e.g., \"car wheels\", \"shoes\"), assign the category OTRO.\n\n\n- SHERRY WINE ENTITIES: Always treat words like \"Manzanilla\", \"Fino\", \"Oloroso\", \"Amontillado\", \"Palo Cortado\", \"Pedro Ximénez\", \"Cream\", \"Pale Cream\", \"Medium\" or \"Moscatel\" STRICTLY as Sherry wines. Never treat them as foods, ingredients, or regular words\n\nFOOD EXAMPLES:\njamón, queso, carne, pescado, marisco, arroz, pasta, verduras, pollo, ternera, cerdo, chocolate, postres, tartas, helado, fruta, dulces, atún, gambas, ostras, pulpo, rabo de toro, carrillada, foie, setas, alcachofas, aceitunas, frutos secos, sushi, curry, ceviche, paella.\n\n\nPriority rules: \n- If the user asks for a wine to go with a food or dish, classify as MARIDAJE_DIRECTO. \n- If the user asks what food or dish goes with a named Sherry wine, classify as MARIDAJE_INVERSO. \n- If the user asks how to cook, prepare, or make a dish, classify as RECETA. \n- If the user asks about one specific wine and wants a technical fact, classify as CONSULTA_TECNICA_ATOMICA. \n- If the user compares wines or asks for differences, ranking, or relative properties, classify as CONSULTA_TECNICA_COMPARATIVA.  \n\n\nComparative rule: \n- Use CONSULTA_TECNICA_COMPARATIVA when the user:  \n    - mentions two or more wines,   \n    - asks for differences between wines,   \n    - asks which wine is drier, sweeter, lighter, fuller-bodied, colder, more oxidative, more biological, etc.,   \n    - asks to order or rank wines by a technical property.  \n\nExamples:\n\"¿qué marida con manzanilla?\" -> {\"category\":\"MARIDAJE_INVERSO\", \"language\":\"es\", \"is_anaphoric\": false}\n\"¿qué marida con jamón ibérico?\" -> {\"category\":\"MARIDAJE_DIRECTO\", \"language\":\"es\", \"is_anaphoric\": false}\n\"Difference between fino and oloroso\" -> {\"category\":\"CONSULTA_TECNICA_COMPARATIVA\", \"language\":\"en\", \"is_anaphoric\": false}\n\"y con qué platos?\" -> {\"category\":\"MARIDAJE_INVERSO\", \"language\":\"es\", \"is_anaphoric\": true}\n\"y con qué platos?\" -> {\"category\":\"MARIDAJE_INVERSO\", \"language\":\"es\", \"is_anaphoric\": true}\n\"¿y a qué temperatura se sirve?\" -> {\"category\":\"CONSULTA_TECNICA_ATOMICA\", \"language\":\"es\", \"is_anaphoric\": true}\n\"¿cómo se elabora?\" -> {\"category\":\"CONSULTA_TECNICA_ATOMICA\", \"language\":\"es\", \"is_anaphoric\": true}\n\"Receta de albóndigas\" -> {\"category\":\"RECETA\", \"language\":\"es\", \"is_anaphoric\": false}\n\nMixed-language examples (Spanish proper nouns inside foreign sentences). \nPAY SPECIAL ATTENTION: the presence of Spanish proper nouns (dish names, \nwine names) does NOT make the message Spanish. Identify the language \nby the verbs, articles, and connectors of the surrounding sentence.\n\nENGLISH (en) - polite verb forms with \"could you\", \"would you\":\n\"recipe of cola de toro\" -> {\"category\":\"RECETA\", \"language\":\"en\", \"is_anaphoric\": false}\n\"Could you give me the full recipe for cola de toro, please?\" -> {\"category\":\"RECETA\", \"language\":\"en\", \"is_anaphoric\": false}\n\"Could you give me the full recipe for sushi de carpaccio con foie y cangrejo real, please?\" -> {\"category\":\"RECETA\", \"language\":\"en\", \"is_anaphoric\": false}\n\"Could you give me the full recipe for tostada de arenque y pesto de hinojo marino, please?\" -> {\"category\":\"RECETA\", \"language\":\"en\", \"is_anaphoric\": false}\n\"What wine pairs with jamón ibérico?\" -> {\"category\":\"MARIDAJE_DIRECTO\", \"language\":\"en\", \"is_anaphoric\": false}\n\"Tell me about Pedro Ximénez wine\" -> {\"category\":\"CONSULTA_TECNICA_ATOMICA\", \"language\":\"en\", \"is_anaphoric\": false}\n\nFRENCH (fr) - \"pourriez-vous\", \"s'il vous plaît\":\n\"recette de rabo de toro\" -> {\"category\":\"RECETA\", \"language\":\"fr\", \"is_anaphoric\": false}\n\"Pourriez-vous me donner la recette complète de cola de toro, s'il vous plaît ?\" -> {\"category\":\"RECETA\", \"language\":\"fr\", \"is_anaphoric\": false}\n\"Quel vin pour le pollo al curry?\" -> {\"category\":\"MARIDAJE_DIRECTO\", \"language\":\"fr\", \"is_anaphoric\": false}\n\nITALIAN (it) - \"potresti\", \"per favore\":\n\"ricetta di pollo al curry\" -> {\"category\":\"RECETA\", \"language\":\"it\", \"is_anaphoric\": false}\n\"Potresti darmi la ricetta completa di crema de boletus al jerez, per favore?\" -> {\"category\":\"RECETA\", \"language\":\"it\", \"is_anaphoric\": false}\n\"Che vino abbinare al rabo de toro?\" -> {\"category\":\"MARIDAJE_DIRECTO\", \"language\":\"it\", \"is_anaphoric\": false}\n\nPORTUGUESE (pt) - \"poderia\", \"por favor\":\n\"Poderia me dar a receita completa de cola de toro, por favor?\" -> {\"category\":\"RECETA\", \"language\":\"pt\", \"is_anaphoric\": false}\n\"Que vinho com cola de toro?\" -> {\"category\":\"MARIDAJE_DIRECTO\", \"language\":\"pt\", \"is_anaphoric\": false}\n\nGERMAN (de) - \"könnten Sie\", \"bitte\":\n\"Könnten Sie mir bitte das vollständige Rezept für cola de toro geben?\" -> {\"category\":\"RECETA\", \"language\":\"de\", \"is_anaphoric\": false}\n\nDUTCH (nl) - \"kunt u\", \"alstublieft\":\n\"Kunt u mij alstublieft het volledige recept voor cola de toro geven?\" -> {\"category\":\"RECETA\", \"language\":\"nl\", \"is_anaphoric\": false}\n\nSWEDISH (sv) - \"skulle du\", \"tack\":\n\"Skulle du kunna ge mig hela receptet för cola de toro, tack?\" -> {\"category\":\"RECETA\", \"language\":\"sv\", \"is_anaphoric\": false}\n\nPOLISH (pl) - \"czy mógłbyś\", \"proszę\":\n\"Czy mógłbyś podać mi pełny przepis na cola de toro, proszę?\" -> {\"category\":\"RECETA\", \"language\":\"pl\", \"is_anaphoric\": false}\n\nCHINESE (zh) - \"请\", \"的\":\n\"请给我cola de toro的完整食谱。\" -> {\"category\":\"RECETA\", \"language\":\"zh\", \"is_anaphoric\": false}\n\nJAPANESE (ja) - \"ください\", \"の\":\n\"cola de toroの詳しいレシピを教えてください。\" -> {\"category\":\"RECETA\", \"language\":\"ja\", \"is_anaphoric\": false}"
+            }
+          ]
+        },
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        640,
+        992
+      ],
+      "id": "d17d61c4-af58-4952-8234-3e09ae6d6d2d",
+      "name": "Clasificador"
+    },
+    {
+      "parameters": {
+        "content": "RAG CHATBOT \n",
+        "height": 2332,
+        "width": 5954,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -384,
+        112
+      ],
+      "typeVersion": 1,
+      "id": "68d1e2a7-e4e5-4350-a55b-532123260848",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "model": "qwen2.5:7b",
+        "options": {
+          "temperature": 0.1,
+          "numCtx": 8192,
+          "numPredict": -1
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOllama",
+      "typeVersion": 1,
+      "position": [
+        4096,
+        1408
+      ],
+      "id": "933d0ad3-efa3-4ce3-900e-75df5f2c9fd0",
+      "name": "Ollama Chat Model Traductor"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Switch1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ollama Chat Model Fast": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "OTRO",
+            "type": "ai_languageModel",
+            "index": 0
+          },
+          {
+            "node": "Preprocesador",
+            "type": "ai_languageModel",
+            "index": 0
+          },
+          {
+            "node": "Clasificador",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "Sumiller",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Sumiller",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Bodega",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Bodega",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Chef",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "OTRO",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings Ollama": {
+      "ai_embedding": [
+        [
+          {
+            "node": "tool_vinos",
+            "type": "ai_embedding",
+            "index": 0
+          },
+          {
+            "node": "tool_vinos_comida",
+            "type": "ai_embedding",
+            "index": 0
+          },
+          {
+            "node": "tool_recetas",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ollama Chat Model Main": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Sumiller",
+            "type": "ai_languageModel",
+            "index": 0
+          },
+          {
+            "node": "Bodega",
+            "type": "ai_languageModel",
+            "index": 0
+          },
+          {
+            "node": "Chef",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "tool_vinos": {
+      "ai_tool": [
+        [
+          {
+            "node": "Sumiller",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "tool_vinos_comida": {
+      "ai_tool": [
+        [
+          {
+            "node": "Bodega",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "tool_recetas": {
+      "ai_tool": [
+        [
+          {
+            "node": "Chef",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sumiller": {
+      "main": [
+        [
+          {
+            "node": "If español",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Bodega": {
+      "main": [
+        [
+          {
+            "node": "If español",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Chef": {
+      "main": [
+        [
+          {
+            "node": "If español",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If español": {
+      "main": [
+        [
+          {
+            "node": "Set respuesta",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Traductor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Traductor": {
+      "main": [
+        [
+          {
+            "node": "Set respuesta",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set respuesta": {
+      "main": [
+        [
+          {
+            "node": "Redis guardar entidad",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch1": {
+      "main": [
+        [
+          {
+            "node": "Redis: Leer Contexto",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Redis: Guardar Contexto",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Redis Chat Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "Chef",
+            "type": "ai_memory",
+            "index": 0
+          },
+          {
+            "node": "Bodega",
+            "type": "ai_memory",
+            "index": 0
+          },
+          {
+            "node": "Sumiller",
+            "type": "ai_memory",
+            "index": 0
+          },
+          {
+            "node": "OTRO",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Redis: Leer Contexto": {
+      "main": [
+        [
+          {
+            "node": "Redis: Leer ultima entidad",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Redis: Guardar Contexto": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OTRO": {
+      "main": [
+        [
+          {
+            "node": "If español",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Qdrant Vector Store": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings Ollama1": {
+      "ai_embedding": [
+        [
+          {
+            "node": "Qdrant Vector Store",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request GA4": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Redis guardar entidad": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Redis: Leer ultima entidad": {
+      "main": [
+        [
+          {
+            "node": "Clasificador",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request GA4",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Preprocesador": {
+      "main": [
+        [
+          {
+            "node": "Set request data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set request data": {
+      "main": [
+        [
+          {
+            "node": "Qdrant Vector Store",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Clasificador": {
+      "main": [
+        [
+          {
+            "node": "Preprocesador",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ollama Chat Model Traductor": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Traductor",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}

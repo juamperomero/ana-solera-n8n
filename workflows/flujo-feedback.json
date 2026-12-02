@@ -1,0 +1,873 @@
+{
+  "name": "Feedback",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "chat-feedback",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -96,
+        496
+      ],
+      "id": "1034c7c4-9d23-49aa-8bf6-69aed3c08ac8",
+      "name": "Webhook Feedback",
+      "webhookId": "cf1c033f-c3bd-4df9-b440-fe4ebd6b98a5"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f024d12c-0534-4237-9148-fee1f6216bd1",
+              "name": "session_id",
+              "value": "={{ $json.body.sessionId ?? $json.body.session_id ?? $json.body.id_sesion ?? '' }}",
+              "type": "string"
+            },
+            {
+              "id": "793012e2-81ef-4151-a457-fa8a5b933f99",
+              "name": "tenant_id",
+              "value": "={{ $json.body.tenantId ?? $json.body.tenant_id ?? 'uca' }}",
+              "type": "string"
+            },
+            {
+              "id": "da75a369-815f-44ae-9973-2970bc3d0c67",
+              "name": "message_id",
+              "value": "={{ $json.body.message_id ?? '' }}",
+              "type": "string"
+            },
+            {
+              "id": "67fc6a72-71af-4109-bc36-a731559a3bfa",
+              "name": "user_message",
+              "value": "={{ $json.body.user_message ?? '' }}",
+              "type": "string"
+            },
+            {
+              "id": "7eb9d773-4856-44ad-b5ab-819c6e5300e0",
+              "name": "assistant_answer",
+              "value": "={{ $json.body.assistant_answer ?? '' }}",
+              "type": "string"
+            },
+            {
+              "id": "1239461c-5dad-4faa-bf0b-5cf848cb3a8e",
+              "name": "intent",
+              "value": "={{ $json.body.intent ?? '' }}",
+              "type": "string"
+            },
+            {
+              "id": "4e25ec07-6380-4ed7-b890-a39fd0896442",
+              "name": "language",
+              "value": "={{ $json.body.language ?? 'es' }}",
+              "type": "string"
+            },
+            {
+              "id": "80c4627c-910e-4d78-b70e-293a11bde119",
+              "name": "canonical_entity",
+              "value": "={{ $json.body.canonical_entity ?? '' }}",
+              "type": "string"
+            },
+            {
+              "id": "29fcfa05-1fa5-4449-ac39-2d742fab2480",
+              "name": "agent_type",
+              "value": "={{ $json.body.agent_type ?? '' }}",
+              "type": "string"
+            },
+            {
+              "id": "bc5601c1-1d41-45ac-b266-3d43569d65aa",
+              "name": "feedback",
+              "value": "={{ $json.body.feedback ?? 'neutral' }}",
+              "type": "string"
+            },
+            {
+              "id": "a484d2b7-a1d0-4a5a-8485-75c4c96d44b2",
+              "name": "created_at",
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
+            },
+            {
+              "id": "72d0b6ec-7421-47da-af8b-0e48f673ae43",
+              "name": "memory_text",
+              "value": "={{ 'Pregunta: ' + ($json.body.user_message ?? '') + '\\nRespuesta: ' + ($json.body.assistant_answer ?? '') }}",
+              "type": "string"
+            },
+            {
+              "id": "d1c8ed1c-2fac-4949-8866-cdbb8b950553",
+              "name": "analytics_consent",
+              "value": "={{ $json.body.analytics_consent ?? false }}",
+              "type": "string"
+            },
+            {
+              "id": "cc43ac90-feba-4072-87fa-793a9af37b22",
+              "name": "ga_client_id",
+              "value": "={{ $json.body.ga_client_id ?? '' }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        208,
+        496
+      ],
+      "id": "8f8d8917-b861-4e43-8268-8a705e9d3fd7",
+      "name": "Set feedback data"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.feedback }}",
+                    "rightValue": "like",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "0264e6da-5541-45f1-b6a8-4e1ebda69210"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "like"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.feedback }}",
+                    "rightValue": "dislike",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "857f0f2d-c9c7-47b0-bc22-59492066bfab"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "dislike"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.feedback }}",
+                    "rightValue": "neutral",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "84b04681-1f91-4870-bcb9-f6fa49984828"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "neutral"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        480,
+        480
+      ],
+      "id": "c28c28e0-bf05-4ff9-ab70-ee5d618d4d1a",
+      "name": "Switch feedback"
+    },
+    {
+      "parameters": {
+        "jsonMode": "expressionData",
+        "jsonData": "={{ $json.memory_text }}",
+        "options": {
+          "metadata": {
+            "metadataValues": [
+              {
+                "name": "tenant_id",
+                "value": "={{ $json.tenant_id }}"
+              },
+              {
+                "name": "session_id",
+                "value": "={{ $json.session_id }}"
+              },
+              {
+                "name": "message_id",
+                "value": "={{ $json.message_id }}"
+              },
+              {
+                "name": "user_message",
+                "value": "={{ $json.user_message }}"
+              },
+              {
+                "name": "assistant_answer",
+                "value": "={{ $json.assistant_answer }}"
+              },
+              {
+                "name": "intent",
+                "value": "={{ $json.intent }}"
+              },
+              {
+                "name": "language",
+                "value": "={{ $json.language }}"
+              },
+              {
+                "name": "canonical_entity",
+                "value": "={{ $json.canonical_entity }}"
+              },
+              {
+                "name": "agent_type",
+                "value": "={{ $json.agent_type }}"
+              },
+              {
+                "name": "feedback",
+                "value": "like"
+              },
+              {
+                "name": "created_at",
+                "value": "={{ $json.created_at }}"
+              }
+            ]
+          }
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.documentDefaultDataLoader",
+      "typeVersion": 1,
+      "position": [
+        1024,
+        80
+      ],
+      "id": "8640cdad-cb03-432b-890d-46e2a6029d8b",
+      "name": "Default Data Loader"
+    },
+    {
+      "parameters": {
+        "model": "bge-m3:latest"
+      },
+      "type": "@n8n/n8n-nodes-langchain.embeddingsOllama",
+      "typeVersion": 1,
+      "position": [
+        880,
+        144
+      ],
+      "id": "32e61de0-7c9e-4c0e-b1a9-00fb54b37723",
+      "name": "Embeddings Ollama"
+    },
+    {
+      "parameters": {
+        "mode": "insert",
+        "qdrantCollection": {
+          "__rl": true,
+          "value": "good_answers",
+          "mode": "list",
+          "cachedResultName": "good_answers"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreQdrant",
+      "typeVersion": 1,
+      "position": [
+        880,
+        -80
+      ],
+      "id": "b52c7431-cf90-4a72-acf4-f959420717e2",
+      "name": "Qdrant Good Answers"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "cf986c94-495f-4d1c-b7c1-c6de40cc7831",
+              "name": "ok",
+              "value": "={{ true }}",
+              "type": "boolean"
+            },
+            {
+              "id": "ae1ab532-a83b-4e93-98e6-2fac7ab60aee",
+              "name": "stored_in",
+              "value": "good_answers",
+              "type": "string"
+            },
+            {
+              "id": "c9c3f08f-ad52-4188-9ba4-765b109361ed",
+              "name": "feedback",
+              "value": "={{ $json.feedback }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1696,
+        -64
+      ],
+      "id": "729c8208-7e61-45a7-b2a7-cfa9f7cafc58",
+      "name": "Set like response"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "b091bce7-f626-4724-b868-24633e1e4043",
+              "name": "ok",
+              "value": "={{ true }}",
+              "type": "boolean"
+            },
+            {
+              "id": "d7df64d4-92b9-4355-8824-1525e66604b1",
+              "name": "stored_in",
+              "value": "review_pending",
+              "type": "string"
+            },
+            {
+              "id": "8be2070b-447d-4d91-8ef9-78ce1df9ea53",
+              "name": "feedback",
+              "value": "={{ $json.feedback }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1648,
+        512
+      ],
+      "id": "75efba07-a997-4e93-84bd-3833fffdaf8a",
+      "name": "Set dislike response"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "29a7cbb4-bff1-487b-840c-cfce9134d7e8",
+              "name": "ok",
+              "value": "={{ true }}",
+              "type": "boolean"
+            },
+            {
+              "id": "bf6018ad-2a40-4b15-832d-4ab9b874f34f",
+              "name": "stored_in",
+              "value": "none",
+              "type": "string"
+            },
+            {
+              "id": "26b831d7-6522-4f9f-8a78-0925ee24a9ea",
+              "name": "feedback",
+              "value": "={{ $json.feedback }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1744,
+        992
+      ],
+      "id": "a0c84e8c-6c5c-4b22-8fa2-b0cff0101eaa",
+      "name": "Set neutral response"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { ok: $json.ok, feedback: $json.feedback, stored_in: $json.stored_in } }}",
+        "options": {
+          "responseHeaders": {
+            "entries": []
+          }
+        }
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        1936,
+        512
+      ],
+      "id": "fdc3490b-a88a-461a-bf06-c84694b53b5c",
+      "name": "Respond to Webhook"
+    },
+    {
+      "parameters": {
+        "content": "Flujo de feedback:\n\n\n",
+        "height": 1576,
+        "width": 2404,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -176,
+        -320
+      ],
+      "id": "ea0d7738-033e-4ee6-995d-991746b87ec8",
+      "name": "Notas"
+    },
+    {
+      "parameters": {
+        "chunkSize": 10000,
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.textSplitterRecursiveCharacterTextSplitter",
+      "typeVersion": 1,
+      "position": [
+        1024,
+        256
+      ],
+      "id": "68ad1aff-7178-4363-9852-0263fa14eef2",
+      "name": "Recursive Character Text Splitter"
+    },
+    {
+      "parameters": {
+        "resource": "point",
+        "operation": "deletePoints",
+        "collectionName": {
+          "__rl": true,
+          "value": "good_answers",
+          "mode": "list",
+          "cachedResultName": "good_answers"
+        },
+        "points": "=",
+        "filter": "={\n  \"must\": [\n    {\n      \"key\": \"metadata.message_id\",\n      \"match\": {\n        \"value\": \"{{ $json.message_id }}\"\n      }\n    }\n  ]\n}",
+        "requestOptions": {}
+      },
+      "type": "n8n-nodes-qdrant.qdrant",
+      "typeVersion": 1,
+      "position": [
+        896,
+        992
+      ],
+      "id": "c941c670-2df2-4558-9fb6-11cfbc933330",
+      "name": "Delete Points"
+    },
+    {
+      "parameters": {
+        "resource": "point",
+        "operation": "deletePoints",
+        "collectionName": {
+          "__rl": true,
+          "value": "good_answers",
+          "mode": "list",
+          "cachedResultName": "good_answers"
+        },
+        "points": "=",
+        "filter": "={\n  \"must\": [\n    {\n      \"key\": \"metadata.message_id\",\n      \"match\": {\n        \"value\": \"{{ $json.message_id }}\"\n      }\n    }\n  ]\n}",
+        "requestOptions": {}
+      },
+      "type": "n8n-nodes-qdrant.qdrant",
+      "typeVersion": 1,
+      "position": [
+        800,
+        496
+      ],
+      "id": "7edc804e-a882-4c08-9951-a969fc94ba45",
+      "name": "Delete Points1"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://www.google-analytics.com/mp/collect",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "measurement_id",
+              "value": "G-XXXXXXXXXX"
+            },
+            {
+              "name": "api_secret",
+              "value": ""
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"client_id\": \"{{ ($node['Set feedback data'].json.session_id || 'unknown') + '.n8n' }}\",\n  \"events\": [\n    {\n      \"name\": \"feedback_like\",\n      \"params\": {\n        \"session_id\": \"{{ $node['Set feedback data'].json.session_id || 'unknown' }}\",\n        \"engagement_time_msec\": 1,\n        \"tenant_id\": \"{{ $node['Set feedback data'].json.tenant_id || 'uca' }}\",\n        \"message_id\": \"{{ $node['Set feedback data'].json.message_id || '' }}\",\n        \"intent\": \"{{ $node['Set feedback data'].json.intent || 'unknown' }}\",\n        \"language\": \"{{ $node['Set feedback data'].json.language || 'es' }}\",\n        \"canonical_entity\": \"{{ $node['Set feedback data'].json.canonical_entity || '' }}\",\n        \"agent_type\": \"{{ $node['Set feedback data'].json.agent_type || 'otro' }}\"\n      }\n    }\n  ]\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        1424,
+        -288
+      ],
+      "id": "e1df6848-2682-4fce-8130-b2b97bf81dd1",
+      "name": "HTTP Request GA4 - feedback_like"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://www.google-analytics.com/mp/collect",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "measurement_id",
+              "value": "G-XXXXXXXXXX"
+            },
+            {
+              "name": "api_secret",
+              "value": ""
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"client_id\": \"{{ ($node['Set feedback data'].json.session_id || 'unknown') + '.n8n' }}\",\n  \"events\": [\n    {\n      \"name\": \"feedback_dislike\",\n      \"params\": {\n        \"session_id\": \"{{ $node['Set feedback data'].json.session_id || 'unknown' }}\",\n        \"engagement_time_msec\": 1,\n        \"tenant_id\": \"{{ $node['Set feedback data'].json.tenant_id || 'uca' }}\",\n        \"message_id\": \"{{ $node['Set feedback data'].json.message_id || '' }}\",\n        \"intent\": \"{{ $node['Set feedback data'].json.intent || 'unknown' }}\",\n        \"language\": \"{{ $node['Set feedback data'].json.language || 'es' }}\",\n        \"canonical_entity\": \"{{ $node['Set feedback data'].json.canonical_entity || '' }}\",\n        \"agent_type\": \"{{ $node['Set feedback data'].json.agent_type || 'otro' }}\"\n      }\n    }\n  ]\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        1296,
+        352
+      ],
+      "id": "f1ec2163-de0f-402b-a194-cc9a31154040",
+      "name": "HTTP Request GA4 - feedback_dislike"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "d3f4dc9f-f712-480e-9aba-c11c9db60066",
+              "leftValue": "={{ (String($node[\"Set feedback data\"].json.analytics_consent).toLowerCase() === \"true\") && !!$node[\"Set feedback data\"].json.ga_client_id }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        1168,
+        -80
+      ],
+      "id": "1a5eeb47-ca68-405f-8888-e7bdfdbd90ed",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "d3f4dc9f-f712-480e-9aba-c11c9db60066",
+              "leftValue": "={{ (String($node[\"Set feedback data\"].json.analytics_consent).toLowerCase() === \"true\") && !!$node[\"Set feedback data\"].json.ga_client_id }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        976,
+        496
+      ],
+      "id": "1eda685a-7c8e-496b-ae9e-8f10e194c0cd",
+      "name": "If1"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook Feedback": {
+      "main": [
+        [
+          {
+            "node": "Set feedback data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set feedback data": {
+      "main": [
+        [
+          {
+            "node": "Switch feedback",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch feedback": {
+      "main": [
+        [
+          {
+            "node": "Qdrant Good Answers",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Delete Points1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Delete Points",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Default Data Loader": {
+      "ai_document": [
+        [
+          {
+            "node": "Qdrant Good Answers",
+            "type": "ai_document",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings Ollama": {
+      "ai_embedding": [
+        [
+          {
+            "node": "Qdrant Good Answers",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Qdrant Good Answers": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set like response": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set dislike response": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set neutral response": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Recursive Character Text Splitter": {
+      "ai_textSplitter": [
+        [
+          {
+            "node": "Default Data Loader",
+            "type": "ai_textSplitter",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Delete Points": {
+      "main": [
+        [
+          {
+            "node": "Set neutral response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Delete Points1": {
+      "main": [
+        [
+          {
+            "node": "If1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request GA4 - feedback_like": {
+      "main": [
+        [
+          {
+            "node": "Set like response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request GA4 - feedback_dislike": {
+      "main": [
+        [
+          {
+            "node": "Set dislike response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If1": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request GA4 - feedback_dislike",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Set dislike response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request GA4 - feedback_like",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Set like response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}
